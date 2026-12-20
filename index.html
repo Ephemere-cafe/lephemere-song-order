@@ -876,7 +876,13 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     }).sort(function(a,b){ return Number(a.createdAt||0)-Number(b.createdAt||0); });
   }
 
+  function signalRaffleVisit(){
+    const v=activeVisit && !visitRecoveryPending ? activeVisit : null;
+    document.dispatchEvent(new CustomEvent('cafe:visit209',{detail:{id:v?activeVisitId:'',stamp:String(v?.settledAt||(v?.status==='waiting'?'waiting':'open'))}}));
+  }
+  window.addEventListener('cafe:request209',signalRaffleVisit);
   function updateVisitStatus(){
+    queueMicrotask(signalRaffleVisit);
     activeVisit = activeVisitId && visits[activeVisitId] ? Object.assign({id:activeVisitId}, visits[activeVisitId]) : null;if(activeVisitId&&!tableShareCode){try{tableShareCode=localStorage.getItem('lephemereTableCode:'+activeVisitId)||'';if(tableShareCode)tableShareVisitId=activeVisitId}catch(_){}}
     renderPhotoEntry();syncNativePhoto();
     if(activeVisit && activeVisit.ownerUid!==currentVisitorUid && !sharedMemberLabel){
@@ -982,6 +988,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
   syncCompanionRows();
 
   function clearVisitLocalState(visitId){
+    queueMicrotask(signalRaffleVisit);
     var entryKey=photoEntryKey();
     if(entryKey)localStorage.removeItem(entryKey);
     if(visitId){localStorage.removeItem('lephemereSharedMember:'+visitId);localStorage.removeItem('lephemereTableCode:'+visitId)}
@@ -1637,7 +1644,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
 </script>
 <script src="photo/assets/schedule.js?v=43"></script>
 <script src="assets/guest-photo-native-v208.js"></script>
-</body>
+<script src="raffle-ui-v209.js"></script></body>
 </html>
 
 
