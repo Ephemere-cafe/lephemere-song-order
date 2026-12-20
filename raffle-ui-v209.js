@@ -90,7 +90,7 @@ panel.innerHTML=`<summary>抽獎券管理　<small id="rt-flag">查看活動與�
 <div class="rt-row"><label><input type="checkbox" id="rt-photo">計入拍攝與紀念服務</label><label><input type="checkbox" id="rt-repeat">同一人可重複中獎</label></div>
 <div class="rt-row"><label>消費試算 <input id="rt-test" type="number" value="200000" min="0"> Gil</label><b id="rt-result"></b></div>
 <p>只計入開啟期間建立並在同段期間結清的訂單。首次結帳後鎖定計算規則。加贈從累計總額計算。</p></details>
-<div class="rt-row"><input id="rt-filter" type="search" placeholder="券號、桌號或角色名稱"><button id="rt-csv">匯出名單</button></div>
+<div class="rt-row"><input id="rt-filter" type="search" placeholder="券號（如 No. 001）、桌號或角色名稱"><button id="rt-csv">匯出名單</button></div>
 <div id="rt-review"></div><div class="rt-list" id="rt-list"></div>
 <details><summary>補發與核對</summary><div class="rt-row"><select id="rt-person" aria-label="選擇客人"></select><button id="rt-manual">補發一張</button></div>
 <p>補發也受每人上限限制。共享或未指定的餐點請核對後手動補發。</p>
@@ -109,7 +109,7 @@ $('settings').oninput=trial;
 const status={won:'已中獎',valid:'有效',void:'已作廢',reversed:'已沖回'};
 function rows(){return vals(data.tickets).sort((a,b)=>b.n-a.n).map(t=>({...t,label:data.people?.[t.key]?.label||'',state:t.claimed?'已領獎':status[t.status]}))}
 function list(){
- const q=$('filter').value.trim().toLowerCase(),r=rows().filter(t=>/^#?\d+$/.test(q)?Number(q.replace('#',''))===t.n:[no(t.n),t.table,t.label].join(' ').toLowerCase().includes(q));
+ const q=$('filter').value.normalize('NFKC').trim().toLowerCase().replace(/^(?:no\.?|#)\s*(?=\d+$)/,''),r=rows().filter(t=>/^#?\d+$/.test(q)?Number(q.replace('#',''))===t.n:[no(t.n),t.table,t.label].join(' ').toLowerCase().includes(q));
  $('list').innerHTML=r.slice(0,300).map(t=>'<div class="rt-ticket"><b>'+no(t.n)+'</b><span>'+esc(t.table+' · '+t.label)+'<br><small>'+esc(t.voidReason||t.prize||t.reason)+'</small></span>'+esc(t.state)+(t.review?' · 取消後待核對':'')+(t.status==='valid'?'<button type="button" data-op="win" data-n="'+t.n+'">中獎</button><button type="button" data-op="void" data-n="'+t.n+'">作廢</button>':t.status==='won'&&!t.claimed?'<button type="button" data-op="claim" data-n="'+t.n+'">已領獎</button><button type="button" data-op="undo" data-n="'+t.n+'">撤回中獎</button>':'')+'</div>').join('')+(r.length>300?'只顯示最近 300 張，請輸入券號查詢。':!r.length?'沒有符合的抽獎券。':'');
 }
 function draw(){

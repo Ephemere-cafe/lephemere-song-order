@@ -535,7 +535,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var module=window.LephemerePhotoNative,select=document.getElementById('photoRoleSelect'),code=photoAccessCode(),members=photoMemberLabels();
     if(photoSelectedMemberLabel&&members.indexOf(photoSelectedMemberLabel)===-1)photoSelectedMemberLabel='';
     var current=currentPhotoMemberLabel();
-    if(select){select.innerHTML=members.map(function(member){return '<option value="'+escapeHtml(member)+'" '+(member===current?'selected':'')+'>'+escapeHtml(partyMemberName(member))+'</option>'}).join('');select.disabled=!members.length}
+    if(select){select.innerHTML=members.map(function(member){return '<option value="'+escapeHtml(member)+'" '+(member===current?'selected':'')+'>'+escapeHtml(dinerDisplay(member,members))+'</option>'}).join('');select.disabled=!members.length}
     var ticket=document.getElementById('photoVisitTicket');
     if(ticket)ticket.textContent=activeVisit&&activeVisit.queueNumber?'候位 '+activeVisit.queueNumber:'本桌服務';
     var gate=document.getElementById('photoPurchaseGate'),enabled=hasDiningOrderForPhoto();
@@ -634,12 +634,46 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     window.CafeMotion?.companion(row);
   }
 
+  function dinerKey(value){
+    return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+  }
+  function dinerDisplay(label,rows){
+    const name=partyMemberName(label),key=dinerKey(name);
+    const ambiguous=rows.filter(row=>dinerKey(partyMemberName(row))===key).length>1;
+    return ambiguous||['全桌共享','尚未指定'].includes(name)?String(label).trim():name;
+  }
+  function defaultDiner(){
+    if(!activeVisit)return '尚未指定';
+    const rows=photoMemberLabels();
+    const self=sharedMemberLabel||(currentVisitorUid&&currentVisitorUid===activeVisit.ownerUid?
+      [activeVisit.characterName,activeVisit.world].filter(Boolean).join('｜'):'');
+    const matches=rows.filter(row=>dinerKey(row)===dinerKey(self));
+    if(matches.length===1)return dinerDisplay(matches[0],rows);
+    return rows.length===1&&Number(activeVisit.partySize||1)===1?dinerDisplay(rows[0],rows):'尚未指定';
+  }
+  function checkDiners(ids){
+    const allowed=currentDiners();
+    let shared=false;
+    for(const id of ids){
+      for(const value of normalizeAssignments(cart[id])){
+        if(value==='全桌共享'){shared=true;continue}
+        if(!value||value==='尚未指定'||!allowed.includes(value)){
+          return '請為每份餐點選擇用餐者。若要一起享用，請選「全桌共享」。';
+        }
+        if(value.length>40&&value.includes('｜')){
+          return '同名角色的姓名與伺服器超過 40 字，請聯絡女僕協助，或選「全桌共享」後請店員核對。';
+        }
+      }
+    }
+    if(shared&&!confirm('「全桌共享」的餐點不會自動計入個人抽獎資格。需要累積抽獎資格，請返回選擇用餐者。仍要送出嗎？'))return '已保留餐點，請確認用餐者。';
+    return '';
+  }
   function currentDiners(){
     var size=Math.max(1,Number(activeVisit && activeVisit.partySize || 1));
     var saved=activeVisit && Array.isArray(activeVisit.partyMembers) ? activeVisit.partyMembers : [];
     var diners=[];
     for(var i=0;i<size;i++){
-      var name=partyMemberName(saved[i]);
+      var name=dinerDisplay(saved[i],saved);
       if(!name && i===0) name=String(activeVisit && activeVisit.characterName || document.getElementById('custName').value || '').trim();
       diners.push(name || (i===0?'領號代表':'同行者 '+(i+1)));
     }
@@ -653,7 +687,8 @@ input:focus{outline:none;border-color:var(--gold-dim);}
 
   function normalizeAssignments(line){
     var assignments=Array.isArray(line.assignments) ? line.assignments.slice(0,line.qty) : [];
-    var fallback=currentDiners().length===1 ? currentDiners()[0] : '尚未指定';
+    var fallback=defaultDiner(),allowed=currentDiners().concat(['全桌共享','尚未指定']);
+    assignments=assignments.map(value=>allowed.includes(value)?value:'尚未指定');
     while(assignments.length<line.qty) assignments.push(fallback);
     line.assignments=assignments;
     return assignments;
@@ -665,7 +700,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var diners=currentDiners();
     if(!activeVisit || diners.length<=1){ el.style.display='none'; el.textContent=''; return; }
     el.style.display='block';
-    el.textContent='本組用餐者｜'+diners.join('・')+'。請在每份餐點下方選擇歸屬。';
+    el.textContent='本組用餐者｜'+diners.join('・')+'。請確認每份餐點的用餐者，替朋友點餐時可直接切換。';
   }
 
   if(isConfigured){
@@ -776,7 +811,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
   }
 
   function addMemberAmount(totals,label,amount){
-    label=String(label||'尚未指定').split('｜')[0].trim()||'尚未指定';
+    label=dinerDisplay(label||'尚未指定',photoMemberLabels())||'尚未指定';
     totals[label]=(totals[label]||0)+Number(amount||0);
   }
 
@@ -785,10 +820,10 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     if(identity)identity.textContent=currentPhotoMemberLabel()?'目前服務角色：'+partyMemberName(currentPhotoMemberLabel())+'｜以下金額為本桌合計':'以下金額為本桌合計';
     if(!activeVisit||!visitReceipt){document.getElementById('visitDiningTotal').textContent='0 Gil';document.getElementById('visitPhotoTotal').textContent='0 Gil';document.getElementById('visitGrandTotal').textContent='0 Gil';alertHost.innerHTML='';if(payment)payment.innerHTML='';if(memberHost)memberHost.innerHTML='';details.innerHTML='<p class="visit-total-empty">尚未取得本桌消費明細。</p>';return}
     var dining=Array.isArray(visitReceipt.dining)?visitReceipt.dining:Object.values(visitReceipt.dining||{}),photos=Array.isArray(visitReceipt.photo)?visitReceipt.photo:Object.values(visitReceipt.photo||{}),diningRows=[],memberTotals={};
-    photoMemberLabels().forEach(function(label){var name=partyMemberName(label);if(name&&!Object.prototype.hasOwnProperty.call(memberTotals,name))memberTotals[name]=0});
+    photoMemberLabels().forEach(function(label){var name=dinerDisplay(label,photoMemberLabels());if(name&&!Object.prototype.hasOwnProperty.call(memberTotals,name))memberTotals[name]=0});
     dining.forEach(function(order){var indicator=window.CafeGuestUpdates?.deliveryLine(order);if(indicator)diningRows.push(indicator);(Array.isArray(order.items)?order.items:Object.values(order.items||{})).forEach(function(item){var qty=Number(item.qty||0),unit=Number(item.price||0)+Number(item.addon&&item.addon.price||0),amount=unit*qty,name=escapeHtml(item.name||'餐點')+' × '+qty+(item.addon?' ＋ '+escapeHtml(item.addon.label):'');diningRows.push('<div class="visit-total-line"><span>'+name+'</span><b>'+fmtGil(amount)+'</b></div>');var assignments=Array.isArray(item.assignments)?item.assignments:[];for(var i=0;i<qty;i++)addMemberAmount(memberTotals,assignments[i]||'尚未指定',unit)})});
-    var photoRows=photos.map(function(task){var delivery=task.taskType==='delivery',when=delivery?'完成後由女僕交付':task.roundId?((task.roundLabel||'拍攝時段')+' '+(task.startTime||'')+'–'+(task.endTime||'')):'拍攝時段安排中',member=(task.memberLabel||'').split('｜')[0]||'本桌主人',maid=task.maidName||'由女僕安排',updated=!delivery&&task.scheduleUpdatedAt&&task.previousRoundId&&task.previousRoundId!==task.roundId,previous=(task.previousRoundLabel||'原時段')+' '+(task.previousStartTime||'')+'–'+(task.previousEndTime||''),updateLine=updated?'<div class="visit-photo-update"><strong>拍攝時間已更新</strong><span>原 '+escapeHtml(previous)+' → 新 '+escapeHtml(when)+'</span></div>':'';addMemberAmount(memberTotals,task.memberLabel||'尚未指定',Number(task.price||0));return'<article class="visit-photo-card"><div class="visit-photo-card-head"><div><small>'+escapeHtml(member)+'</small><h4>'+escapeHtml(task.productName||'拍攝／紀念服務')+'</h4></div><span class="visit-photo-status">'+escapeHtml(visitOrderStatus(task.status,task))+'</span></div><dl><div><dt>對應女僕</dt><dd>'+escapeHtml(maid)+'</dd></div><div><dt>'+ (delivery?'交付安排':'拍攝時段') +'</dt><dd>'+escapeHtml(when)+'</dd></div><div><dt>金額</dt><dd>'+fmtGil(Number(task.price||0))+'</dd></div></dl>'+updateLine+'</article>'});
-    var memberOrder=photoMemberLabels().map(partyMemberName).filter(Boolean),special=['全桌共享','尚未指定'];Object.keys(memberTotals).forEach(function(name){if(memberOrder.indexOf(name)===-1&&special.indexOf(name)===-1)memberOrder.push(name)});special.forEach(function(name){if(memberTotals[name])memberOrder.push(name)});
+    var photoRows=photos.map(function(task){var delivery=task.taskType==='delivery',when=delivery?'完成後由女僕交付':task.roundId?((task.roundLabel||'拍攝時段')+' '+(task.startTime||'')+'–'+(task.endTime||'')):'拍攝時段安排中',member=dinerDisplay(task.memberLabel,photoMemberLabels())||'本桌主人',maid=task.maidName||'由女僕安排',updated=!delivery&&task.scheduleUpdatedAt&&task.previousRoundId&&task.previousRoundId!==task.roundId,previous=(task.previousRoundLabel||'原時段')+' '+(task.previousStartTime||'')+'–'+(task.previousEndTime||''),updateLine=updated?'<div class="visit-photo-update"><strong>拍攝時間已更新</strong><span>原 '+escapeHtml(previous)+' → 新 '+escapeHtml(when)+'</span></div>':'';addMemberAmount(memberTotals,task.memberLabel||'尚未指定',Number(task.price||0));return'<article class="visit-photo-card"><div class="visit-photo-card-head"><div><small>'+escapeHtml(member)+'</small><h4>'+escapeHtml(task.productName||'拍攝／紀念服務')+'</h4></div><span class="visit-photo-status">'+escapeHtml(visitOrderStatus(task.status,task))+'</span></div><dl><div><dt>對應女僕</dt><dd>'+escapeHtml(maid)+'</dd></div><div><dt>'+ (delivery?'交付安排':'拍攝時段') +'</dt><dd>'+escapeHtml(when)+'</dd></div><div><dt>金額</dt><dd>'+fmtGil(Number(task.price||0))+'</dd></div></dl>'+updateLine+'</article>'});
+    var memberOrder=photoMemberLabels().map(label=>dinerDisplay(label,photoMemberLabels())).filter(Boolean),special=['全桌共享','尚未指定'];Object.keys(memberTotals).forEach(function(name){if(memberOrder.indexOf(name)===-1&&special.indexOf(name)===-1)memberOrder.push(name)});special.forEach(function(name){if(memberTotals[name])memberOrder.push(name)});
     if(memberHost)memberHost.innerHTML='<strong>個人購買金額</strong><div>'+memberOrder.map(function(name){return'<span><b>'+escapeHtml(name)+'</b> '+fmtGil(memberTotals[name]||0)+'</span>'}).join('')+'</div><small>依點餐時選擇的用餐者與服務角色計算；全桌共享及尚未指定不會平均分攤。</small>';
     var diningTotal=Number(visitReceipt.diningTotal||0),photoTotal=Number(visitReceipt.photoTotal||0),paid=visitReceipt.paymentStatus==='settled'&&visitReceipt.paymentAttention!==true;document.getElementById('visitDiningTotal').textContent=fmtGil(diningTotal);document.getElementById('visitPhotoTotal').textContent=fmtGil(photoTotal);document.getElementById('visitGrandTotal').textContent=fmtGil(diningTotal+photoTotal);if(payment)payment.innerHTML=visitReceipt.paymentAttention===true?'<span class="needs-attention">結清後有新增訂單</span><small>請讓女僕再次為您確認新增的消費。</small>':(paid?'<span class="is-settled">本桌已結清</span><small>若繼續加點，新增內容會重新列入待結清。</small>':'<span>本桌尚未結清</span><small>餐點送達後，女僕會為您確認今晚的消費。</small>');alertHost.innerHTML=visitReceipt.paymentAttention===true?'<p class="visit-total-alert">⚠ 主人／大小姐，結清後有新的餐點或服務，離店前請再次與女僕確認。</p>':'';details.innerHTML='<section class="visit-total-section"><h3>餐點</h3>'+(diningRows.join('')||'<p class="visit-total-empty">尚無餐點訂單。</p>')+'</section><section class="visit-total-section"><h3>拍攝／紀念服務</h3>'+(photoRows.join('')||'<p class="visit-total-empty">尚無拍攝或紀念服務訂單。</p>')+'</section>';
     window.CafeGuestUpdates?.deliveryMotion(activeVisitId,dining,details);
@@ -1136,7 +1171,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     if(!/^\d{6}$/.test(code)){status.textContent='請輸入六位數本桌通行密碼。';return}
     if(!joinSharedTableFn){status.textContent='目前無法連上本桌，請稍後再試。';return}
     btn.disabled=true;status.textContent='正在確認本桌通行密碼…';
-    joinSharedTableFn({shareCode:code}).then(function(res){var d=res.data||{};if(!d.challenge||!Array.isArray(d.members))throw new Error('沒有取得本桌角色');sharedJoinChallenge=d.challenge;document.getElementById('sharedMemberSelect').innerHTML=d.members.map(function(member){return '<option value="'+escapeHtml(member)+'">'+escapeHtml(partyMemberName(member))+'</option>';}).join('');document.getElementById('sharedMemberForm').style.display='block';btn.style.display='none';status.textContent='請選擇您在本桌使用的角色。'}).catch(function(){sharedJoinChallenge='';document.getElementById('sharedMemberForm').style.display='none';status.textContent='本桌通行密碼不正確或已失效，請重新確認。'}).finally(function(){btn.disabled=false});
+    joinSharedTableFn({shareCode:code}).then(function(res){var d=res.data||{};if(!d.challenge||!Array.isArray(d.members))throw new Error('沒有取得本桌角色');sharedJoinChallenge=d.challenge;document.getElementById('sharedMemberSelect').innerHTML=d.members.map(function(member){return '<option value="'+escapeHtml(member)+'">'+escapeHtml(dinerDisplay(member,d.members))+'</option>';}).join('');document.getElementById('sharedMemberForm').style.display='block';btn.style.display='none';status.textContent='請選擇您在本桌使用的角色。'}).catch(function(){sharedJoinChallenge='';document.getElementById('sharedMemberForm').style.display='none';status.textContent='本桌通行密碼不正確或已失效，請重新確認。'}).finally(function(){btn.disabled=false});
   });
   document.getElementById('confirmSharedMember').addEventListener('click',function(){
     if(!sharedJoinChallenge)return;var member=document.getElementById('sharedMemberSelect').value,status=document.getElementById('sharedTableStatus'),btn=this;btn.disabled=true;status.textContent='正在為您加入本桌…';
@@ -1572,6 +1607,8 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       errEl.style.display = 'block';
       return;
     }
+    var check=checkDiners(ids);
+    if(check){errEl.textContent=check;errEl.style.display='block';return;}
     errEl.textContent = '正在確認價格與供應數量…';
     errEl.style.color = 'var(--gold)';
     errEl.style.display = 'block';
