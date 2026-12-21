@@ -73,7 +73,7 @@
       if (previous?.visit === visit && previous.available === available) continue;
       serviceState.set(id,{visit,available});
       if (!link.dataset.originalLabel) link.dataset.originalLabel = link.textContent;
-      link.textContent = available ? '拍攝／紀念服務可預約' : link.dataset.originalLabel;
+      link.textContent = available ? '拍攝與紀念可預約' : link.dataset.originalLabel;
       link.classList.toggle('cafe-service-available',available);
       if (available && previous?.visit === visit && previous.available === false) {
         play(link,[{boxShadow:'0 0 0 3px #79aa95'},{boxShadow:'0 0 0 0 transparent'}],350);

@@ -181,12 +181,12 @@ input:focus{outline:none;border-color:var(--gold-dim);}
 <link rel="stylesheet" href="assets/guest-flow-v71.css?v=20260925-v84">
 <link rel="stylesheet" href="assets/guest-photo-native.css?v=20260926-v89">
 <link rel="stylesheet" href="assets/magic-reminder-v90.css?v=20261010-v90">
-<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="regular-guest-v122.css?v=123"><script defer src="regular-guest-v122.js?v=122"></script><link rel="stylesheet" href="cafe-guest-updates-v201.css"><script defer src="cafe-guest-updates-v201.js"></script></head>
+<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="regular-guest-v122.css?v=123"><script defer src="regular-guest-v122.js?v=122"></script><link rel="stylesheet" href="cafe-guest-updates-v201.css"><script defer src="cafe-guest-updates-v201.js?v=229"></script><link rel="stylesheet" href="menu229.css"><script defer src="menu229.js"></script></head>
 <body>
 <div id="siteLoader" class="site-loader" role="status" aria-live="polite">
   <div class="cafe-loader-cast" aria-hidden="true" data-cast-root="photo/assets/chibi-cast/"></div><script>window.CafeLoading?.populate(document.currentScript.previousElementSibling);</script>
-  <strong>正在準備今晚的菜單</strong>
-  <span id="siteLoaderText">女僕正在整理今晚的菜單…</span>
+  <strong>準備今晚的菜單</strong>
+  <span id="siteLoaderText">女僕正在整理菜單，請稍候…</span>
 </div>
 <div class="wrap" id="wrap">
 
@@ -196,51 +196,51 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       <div><h1>曇 時</h1><p>Cafe l'Éphémère</p></div>
     </div>
     <div class="clock">
-      <div><span class="dot offline" id="connDot"></span><span id="connText">正在連上曇時…</span></div>
+      <div><span class="dot offline" id="connDot"></span><span id="connText">正在連線…</span></div>
     </div>
   </div>
 
   <nav class="guest-tabs" aria-label="服務頁面">
     <button class="guest-tab is-active" id="queueTab" type="button">領取號碼牌</button>
-    <button class="guest-tab" id="orderTab" type="button">查看今晚菜單</button>
-    <button class="guest-tab guest-tab-photo" id="photoTab" type="button">查看拍攝／紀念服務</button>
+    <button class="guest-tab" id="orderTab" type="button">今晚的菜單</button>
+    <button class="guest-tab guest-tab-photo" id="photoTab" type="button">拍攝與紀念</button>
     <button class="guest-tab" id="totalTab" type="button" disabled>本次消費</button>
   </nav>
 
   <div id="configWarn" class="configwarn" style="display:none;">
-    今晚的服務頁暫時無法開啟，請讓女僕為您協助。
+    服務頁暫時打不開，請告訴身旁的女僕。
   </div>
 
   <div id="operationBanner" class="status-banner" style="display:none;">
-    今晚的線上點餐已結束，菜單仍可瀏覽。若您已在店內，請直接告知女僕。
+    今晚的線上點餐已結束，您還是可以看看菜單。如果已經在店裡，請直接告訴女僕。
   </div>
 
   <div id="visitGate" class="panel">
-    <p class="panel-title">入店方式</p>
+    <p class="panel-title">今晚想怎麼逛曇時？</p>
     <div class="visit-choice-grid">
-      <button class="visit-choice" id="chooseService" type="button"><strong>接受接待／領取號碼牌</strong><span>想入座點餐或由女僕陪伴，請先領取今晚的候位號碼。</span></button>
-      <button class="visit-choice" id="chooseBrowse" type="button"><strong>自由參觀</strong><span>想看看店內、拍照、等待同行友人或自由交流，可直接入店，不需候位。</span></button>
-      <button class="visit-choice" id="chooseSharedTable" type="button"><strong>與同行者會合</strong><span>輸入代表人分享的六位數本桌通行密碼，即可加入同桌。</span></button>
+      <button class="visit-choice" id="chooseService" type="button"><strong>領號入座</strong><span>想入座點餐，或找女僕陪您聊聊？請先領一張號碼牌。</span></button>
+      <button class="visit-choice" id="chooseBrowse" type="button"><strong>自由參觀</strong><span>想逛逛、拍照、等朋友或找人聊天，都可以直接進來，不用排隊。</span></button>
+      <button class="visit-choice" id="chooseSharedTable" type="button"><strong>加入朋友的桌次</strong><span>輸入朋友分享的六位數密碼，就能加入同一桌。</span></button>
     </div>
-    <p class="visit-help">同行的主人與大小姐只需由一位代表領號；若稍後想享用餐點或由女僕服務，也能隨時加入候位。</p>
+    <p class="visit-help">一群人來，只要一位代表領號就好。想先逛逛也可以，等想點餐或找女僕時再來領號。</p>
   </div>
 
   <div id="sharedTablePanel" class="panel" style="display:none;">
     <p class="panel-title">加入本桌</p>
     <div class="visit-form">
-      <label>本桌通行密碼<input id="sharedTableCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="請輸入六位數通行密碼"></label>
+      <label>本桌密碼<input id="sharedTableCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="請輸入六位數通行密碼"></label>
       <div id="sharedMemberForm" style="display:none;">
-        <label>選擇您的角色<select id="sharedMemberSelect" aria-label="選擇同行角色"></select></label>
+        <label>您是哪一位？<select id="sharedMemberSelect" aria-label="選擇同行角色"></select></label>
         <button class="btn primary" id="confirmSharedMember" type="button">以此角色加入</button>
       </div>
       <p id="sharedTableStatus" class="visit-help" aria-live="polite"></p>
-      <button class="btn primary" id="joinSharedTable" type="button">確認並加入</button>
+      <button class="btn primary" id="joinSharedTable" type="button">確認加入</button>
       <button class="btn ghost" id="backSharedTable" type="button">返回</button>
     </div>
   </div>
 
   <div id="visitRegister" class="panel" style="display:none;">
-    <p class="panel-title">今晚的入店候位</p>
+    <p class="panel-title">登記候位</p>
     <div class="visit-form">
       <div class="visit-form-row">
         <label>角色名稱<input type="text" id="visitCharacter" maxlength="40" placeholder="請輸入角色名稱" aria-describedby="characterNameNotice"></label>
@@ -256,43 +256,43 @@ input:focus{outline:none;border-color:var(--gold-dim);}
         </select></label>
       </div>
       <div class="character-name-notice" id="characterNameNotice" role="note">
-        <strong>請留下角色名稱與所在伺服器，方便女僕與您會合並準備今晚的服務。</strong>
+        <strong>請填上角色名稱和伺服器，方便女僕在遊戲裡找到您，為您安排接待。</strong>
       </div>
       <div class="visit-form-row">
-        <label>本次同行人數<input type="text" id="visitPartySizeDisplay" value="1 人（含領號代表）" readonly></label>
+        <label>來店人數（含您自己）<input type="text" id="visitPartySizeDisplay" value="1 人（含領號代表）" readonly></label>
         <input type="hidden" id="visitPartySize" value="1">
         <label>來店類型<select id="visitKind"><option value="walkin">一般來店</option><option value="reservation">已有預約</option></select></label>
       </div>
       <div id="visitCompanionFields" class="companion-fields">
         <div class="companion-fields-head">
-          <div><div class="companion-fields-title">同行者資料</div><div class="companion-fields-help">每位同行者的角色名稱與伺服器皆為必填。</div></div>
+          <div><div class="companion-fields-title">同行者資料</div><div class="companion-fields-help">請填好每位同行者的角色名稱和伺服器。</div></div>
           <span class="companion-count" id="visitPartyCount">目前共 1 人</span>
         </div>
         <div class="companion-list" id="visitCompanionList"></div>
-        <button class="btn companion-add" id="addVisitCompanion" type="button">＋ 新增一位同行者</button>
+        <button class="btn companion-add" id="addVisitCompanion" type="button">＋ 新增同行者</button>
       </div>
       <input type="text" id="visitReservation" maxlength="60" placeholder="預約名稱／預約碼（一般來店可留空）" style="display:none;">
-      <label>女僕偏好<select id="visitPreference"><option value="">由今晚方便的女僕為您服務（等待較短）</option></select></label>
+      <label>想由哪位女僕接待？<select id="visitPreference"><option value="">不指定，請有空的女僕接待（等候時間較短）</option></select></label>
       <p id="visitError" style="font-size:12px;color:var(--rose);margin:0;display:none;"></p>
-      <button class="btn primary" id="joinVisitQueue" type="button">領取候位號碼</button>
+      <button class="btn primary" id="joinVisitQueue" type="button">領取號碼牌</button>
       <button class="btn ghost" id="backVisitChoice" type="button">返回</button>
     </div>
   </div>
 
   <div id="browsePanel" class="panel" style="display:none;">
     <span class="browse-badge">自由參觀</span>
-    <h2 style="font-family:'Noto Serif TC',serif;font-size:17px;margin:10px 0 5px;">歡迎自在參觀曇時</h2>
-    <p class="visit-help">您目前不需候位，可以自在參觀、拍照或等待同行友人。若想享用餐點或由女僕為您服務，再領取候位號碼即可。</p>
-    <button class="btn primary" id="browseToQueue" type="button" style="margin-top:12px;">我想領取候位號碼</button>
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:17px;margin:10px 0 5px;">歡迎來曇時，請隨意逛逛 ♡</h2>
+    <p class="visit-help">參觀、拍照或等朋友都不用排隊。想點餐或請女僕接待時，再來領號就好。</p>
+    <button class="btn primary" id="browseToQueue" type="button" style="margin-top:12px;">我想領號</button>
   </div>
 
   <div id="visitRecoveryPanel" class="panel visit-status-card" style="display:none;">
-    <div class="visit-status-label">找到今晚尚未完成的候位</div>
+    <div class="visit-status-label">您今晚還在候位</div>
     <div class="visit-ticket" id="recoveryTicketNumber">A000</div>
     <div id="recoveryVisitName" style="font-family:'Noto Serif TC',serif;font-size:16px;"></div>
-    <p class="visit-help">這裡保留了今晚尚未完成的候位。請確認是否為您的號碼；重新開啟頁面不會改變原本順位。</p>
+    <p class="visit-help">請看看這是不是您的號碼。重新開啟頁面也會保留原來的順位。</p>
     <div class="visit-recovery-actions">
-      <button class="btn primary" id="resumeVisit" type="button">繼續今晚的候位</button>
+      <button class="btn primary" id="resumeVisit" type="button">繼續候位</button>
       <button class="btn ghost" id="forgetRecoveredVisit" type="button">這不是我的號碼</button>
     </div>
   </div>
@@ -300,48 +300,48 @@ input:focus{outline:none;border-color:var(--gold-dim);}
   <div id="visitStatusPanel" class="panel visit-status-card" style="display:none;">
     <div class="visit-status-label" id="visitStatusBadge">候位中</div>
     <div class="visit-ticket" id="visitTicketNumber">A000</div>
-    <div id="visitStatusTitle" style="font-family:'Noto Serif TC',serif;font-size:16px;">女僕正在為您的入店做準備</div>
+    <div id="visitStatusTitle" style="font-family:'Noto Serif TC',serif;font-size:16px;">女僕正在準備接待您</div>
     <div class="visit-assignee" id="visitAssignee"></div>
     <div class="visit-meta" id="visitStatusMeta"></div>
-    <p class="visit-help" id="visitStatusHelp">請先留在店內候位區，輪到時女僕會在遊戲內向您打招呼。</p>
+    <p class="visit-help" id="visitStatusHelp">請在店內候位區稍等。輪到您時，女僕會在遊戲裡向您打招呼。</p>
     <div class="table-access-card" id="sharedTableLinkCard">
-      <div class="table-access-copy"><span class="table-access-kicker">本桌通行密碼</span><strong>請將這組六位數密碼分享給同行者</strong><p>同行的主人與大小姐可用它加入同桌。</p></div>
+      <div class="table-access-copy"><span class="table-access-kicker">本桌密碼</span><strong>把這組六位數密碼分享給朋友</strong><p>同行的主人與大小姐輸入密碼就能加入這桌。</p></div>
       <div class="table-access-code"><b id="sharedTableShareCode">取得中…</b></div>
       <div class="table-access-actions">
-        <button class="btn ghost" id="copySharedTableCode" type="button" disabled>複製通行密碼</button>
+        <button class="btn ghost" id="copySharedTableCode" type="button" disabled>複製密碼</button>
       </div>
       <output id="tableAccessStatus" aria-live="polite"></output>
     </div>
-    <button class="btn ghost" id="cancelVisitQueue" type="button" style="margin-top:12px;">取消候位，繼續自由參觀</button>
-    <button class="btn ghost" id="forgetVisitSession" type="button" style="margin-top:12px;width:100%;">切換角色／加入其他桌</button>
+    <button class="btn ghost" id="cancelVisitQueue" type="button" style="margin-top:12px;">取消候位，改為自由參觀</button>
+    <button class="btn ghost" id="forgetVisitSession" type="button" style="margin-top:12px;width:100%;">換角色或加入別桌</button>
   </div>
 
   <section id="visitTotalPanel" class="panel visit-total-panel" style="display:none;" aria-labelledby="visitTotalTitle">
-    <div class="visit-total-head"><div><p class="panel-title">MY ORDERS · TONIGHT</p><h2 id="visitTotalTitle">本次消費與服務安排</h2><p>今晚的餐點、紀念服務與本桌應付金額，都整理在這裡。</p></div><button class="btn ghost visit-total-refresh" id="refreshVisitTotal" type="button">重新整理</button></div>
+    <div class="visit-total-head"><div><p class="panel-title">MY ORDERS · TONIGHT</p><h2 id="visitTotalTitle">本次消費</h2><p>這裡可以查看整桌的餐點、紀念服務和應付金額。</p></div><button class="btn ghost visit-total-refresh" id="refreshVisitTotal" type="button">重新整理</button></div>
     <div id="visitTotalIdentity" class="visit-total-identity"></div><div id="visitPaymentState" class="visit-payment-state"></div><div id="visitMemberTotals" class="visit-member-totals"></div>
     <div id="visitTotalAlert"></div>
     <p id="cafe-receipt-announcement" class="cafe-receipt-announcement" role="status"></p>
-    <div id="visitTotalDetails" class="visit-total-details"><p class="visit-total-empty">正在讀取本桌消費…</p></div>
-    <div class="visit-total-cards"><div class="visit-total-card"><span>餐點小計</span><strong id="visitDiningTotal">0 Gil</strong></div><div class="visit-total-card"><span>拍攝／紀念服務小計</span><strong id="visitPhotoTotal">0 Gil</strong></div><div class="visit-total-card grand"><span>本次總計</span><strong id="visitGrandTotal">0 Gil</strong></div></div>
-    <div class="visit-reorder-note"><div><strong>今晚還想再享用一些嗎？</strong><span>請沿用目前的本桌身分繼續加點，不需要重新領取號碼牌。</span></div><button class="btn ghost" id="visitAddMore" type="button">繼續加點</button></div>
+    <div id="visitTotalDetails" class="visit-total-details"><p class="visit-total-empty">正在查詢本桌消費…</p></div>
+    <div class="visit-total-cards"><div class="visit-total-card"><span>餐點小計</span><strong id="visitDiningTotal">0 Gil</strong></div><div class="visit-total-card"><span>拍攝與紀念服務小計</span><strong id="visitPhotoTotal">0 Gil</strong></div><div class="visit-total-card grand"><span>本桌合計</span><strong id="visitGrandTotal">0 Gil</strong></div></div>
+    <div class="visit-reorder-note"><div><strong>還想吃點什麼嗎？</strong><span>用現在的角色就能繼續加點，不用重新領號。</span></div><button class="btn ghost" id="visitAddMore" type="button">繼續加點</button></div>
     <p id="visitTotalStatus" class="visit-total-status" aria-live="polite"></p>
   </section>
 
   <section id="photoServicePanel" class="photo-service-panel" hidden aria-labelledby="photoServiceTitle">
-    <div class="photo-service-head"><div class="photo-service-copy"><small>MEMORIES &amp; CREATIVE SERVICES</small><h2 id="photoServiceTitle">拍攝／紀念服務</h2></div><div class="photo-service-actions"><span id="photoVisitTicket" class="photo-visit-ticket">候位</span><label class="photo-role-picker">目前角色<select id="photoRoleSelect" aria-label="切換拍攝與紀念服務使用角色"></select></label><button class="photo-refresh-button" id="reloadPhotoService" type="button">重新整理</button></div></div>
-    <div id="photoPurchaseGate" class="photo-purchase-gate"><strong>可先瀏覽</strong><span>送出餐點訂單後，即可選購本場服務。</span></div>
+    <div class="photo-service-head"><div class="photo-service-copy"><small>MEMORIES &amp; CREATIVE SERVICES</small><h2 id="photoServiceTitle">拍攝與紀念</h2></div><div class="photo-service-actions"><span id="photoVisitTicket" class="photo-visit-ticket">候位</span><label class="photo-role-picker">目前角色<select id="photoRoleSelect" aria-label="切換拍攝與紀念服務使用角色"></select></label><button class="photo-refresh-button" id="reloadPhotoService" type="button">重新整理</button></div></div>
+    <div id="photoPurchaseGate" class="photo-purchase-gate"><strong>先看看有哪些服務</strong><span>送出餐點後，就能預約今晚的服務。</span></div>
     
 <div id="photoNativeRoot" class="native-photo is-embedded" data-purchase-enabled="false">
-  <div id="np-siteLoader" class="site-loader" role="status" aria-live="polite"><div class="cafe-loader-cast" aria-hidden="true" data-cast-root="photo/assets/chibi-cast/"></div><script>window.CafeLoading?.populate(document.currentScript.previousElementSibling);</script><strong>女僕正在準備今晚的服務</strong><span id="np-siteLoaderText">整理服務項目中…</span></div>
+  <div id="np-siteLoader" class="site-loader" role="status" aria-live="polite"><div class="cafe-loader-cast" aria-hidden="true" data-cast-root="photo/assets/chibi-cast/"></div><script>window.CafeLoading?.populate(document.currentScript.previousElementSibling);</script><strong>女僕正在準備今晚的服務</strong><span id="np-siteLoaderText">正在整理服務項目…</span></div>
   <div class="native-photo-main">
-  <section id="np-shopView" class="view"><div id="np-sessionSummary" class="session-summary photo-session-summary" aria-live="polite">正在確認本場資訊…</div><div id="np-accessNotice" class="access-notice access-pending"><button id="np-dismissAccessGate" class="access-gate-close" type="button" aria-label="先瀏覽商品，關閉角色確認提示">×</button><div class="access-copy"><strong>正在確認本桌角色</strong><span>請稍候，確認完成後即可選購服務。</span></div><div id="np-ticketLinkForm" class="ticket-link-form" hidden><input id="np-linkShareCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="六位數本桌通行密碼" aria-label="六位數本桌通行密碼"><button id="np-verifyTable" type="button">確認通行密碼</button></div><div id="np-memberLinkForm" class="member-link-form" hidden><select id="np-linkMember" aria-label="選擇角色"></select><button id="np-confirmMember" type="button">以此角色加入</button></div><p id="np-linkStatus" class="link-status" aria-live="polite"></p><button id="np-switchLinkedIdentity" class="identity-switch" type="button" hidden>切換角色</button></div><aside class="photo-rules-card-v71" aria-label="拍攝服務說明"><div><span>PHOTO SERVICE GUIDE</span><h2>今晚的拍攝小約定</h2></div><ul><li>每位主人本次營業最多可登記 3 張</li><li>同一位女僕，每位主人最多登記 1 張</li><li>拍攝將由店內依現場狀況分批安排</li><li>時段確認後會顯示於「本次消費」，到時也會由女僕通知您</li></ul></aside><section class="service-browser" aria-label="依女僕與服務類型篩選"><div class="maid-filter-copy"><div><h2>想和哪位女僕留下紀念？</h2><p>先選擇女僕，再查看她今晚開放的服務。</p></div><small>可左右滑動查看更多</small></div><div id="np-maidNav" class="maid-nav" aria-label="選擇女僕"></div></section><div class="service-filter-row"><strong id="np-serviceFilterTitle">全部服務</strong><div id="np-categoryNav" class="category-nav" aria-label="商品分類"></div></div><div class="shop-grid"><div id="np-productGrid" class="product-grid"><p class="empty">正在讀取本場商品…</p></div><aside class="cart"><p class="eyebrow">YOUR SELECTION</p><h2>今晚選擇</h2><div id="np-cartItems"><p class="empty">尚未選擇商品。</p></div><div class="cart-total"><span>合計</span><b id="np-cartTotal">0 Gil</b></div><button id="np-submitSelection" class="primary" disabled>送出服務訂單</button><p id="np-cartStatus" class="cart-note" role="status"></p><p class="cart-note">送出後，女僕會為您安排服務；如需調整或取消，請直接告知店長。</p></aside></div></section>
-  <section id="np-ordersView" class="view" hidden><p class="eyebrow">MY ORDERS · TONIGHT</p><div class="page-intro"><div><h1>本次消費與服務安排</h1><p>今晚的餐點、紀念服務與本桌應付金額，都整理在這裡。</p></div><div id="np-linkedIdentity" class="session-summary"></div></div><button id="np-refreshReceipt" class="outline receipt-refresh" type="button">更新訂單明細</button><div id="np-receiptSummary" class="receipt-summary"><p class="empty">正在讀取本桌消費…</p></div><h2 class="orders-subtitle">我的服務狀態</h2><div id="np-orderList" class="order-list"><p class="empty">正在整理您的服務訂單…</p></div></section>
+  <section id="np-shopView" class="view"><div id="np-sessionSummary" class="session-summary photo-session-summary" aria-live="polite">正在確認今晚的場次…</div><div id="np-accessNotice" class="access-notice access-pending"><button id="np-dismissAccessGate" class="access-gate-close" type="button" aria-label="先瀏覽商品，關閉角色確認提示">×</button><div class="access-copy"><strong>正在確認您的角色</strong><span>確認好角色後，就能選擇服務。</span></div><div id="np-ticketLinkForm" class="ticket-link-form" hidden><input id="np-linkShareCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="六位數本桌密碼" aria-label="六位數本桌密碼"><button id="np-verifyTable" type="button">確認通行密碼</button></div><div id="np-memberLinkForm" class="member-link-form" hidden><select id="np-linkMember" aria-label="選擇角色"></select><button id="np-confirmMember" type="button">以此角色加入</button></div><p id="np-linkStatus" class="link-status" aria-live="polite"></p><button id="np-switchLinkedIdentity" class="identity-switch" type="button" hidden>切換角色</button></div><aside class="photo-rules-card-v71" aria-label="拍攝服務說明"><div><span>PHOTO SERVICE GUIDE</span><h2>拍照前的小提醒</h2></div><ul><li>每位主人這次營業最多能預約 3 張。</li><li>同一位女僕，每位主人限約 1 張。</li><li>我們會依現場情況分批安排拍攝。</li><li>拍攝時段排好後，就能在「本次消費」查看。時間到了，女僕也會提醒您。</li></ul></aside><section class="service-browser" aria-label="依女僕與服務類型篩選"><div class="maid-filter-copy"><div><h2>今晚想和哪位女僕留下紀念？</h2><p>選一位女僕，看看她今晚有哪些服務。</p></div><small>左右滑動，看看其他女僕</small></div><div id="np-maidNav" class="maid-nav" aria-label="選擇女僕"></div></section><div class="service-filter-row"><strong id="np-serviceFilterTitle">全部服務</strong><div id="np-categoryNav" class="category-nav" aria-label="商品分類"></div></div><div class="shop-grid"><div id="np-productGrid" class="product-grid"><p class="empty">正在讀取今晚的服務…</p></div><aside class="cart"><p class="eyebrow">YOUR SELECTION</p><h2>我的紀念服務</h2><div id="np-cartItems"><p class="empty">還沒選擇服務。</p></div><div class="cart-total"><span>合計</span><b id="np-cartTotal">0 Gil</b></div><button id="np-submitSelection" class="primary" disabled>送出服務訂單</button><p id="np-cartStatus" class="cart-note" role="status"></p><p class="cart-note">送出後，女僕會為您安排服務。想調整或取消，請直接告訴店長。</p></aside></div></section>
+  <section id="np-ordersView" class="view" hidden><p class="eyebrow">MY ORDERS · TONIGHT</p><div class="page-intro"><div><h1>本次消費</h1><p>這裡可以查看整桌的餐點、紀念服務和應付金額。</p></div><div id="np-linkedIdentity" class="session-summary"></div></div><button id="np-refreshReceipt" class="outline receipt-refresh" type="button">更新明細</button><div id="np-receiptSummary" class="receipt-summary"><p class="empty">正在查詢本桌消費…</p></div><h2 class="orders-subtitle">我的服務進度</h2><div id="np-orderList" class="order-list"><p class="empty">正在查詢您的服務訂單…</p></div></section>
 </div>
   
-<div class="bottom-cart" id="np-bottomCart"><span><small id="np-mobileCartCount">尚未選擇</small><b id="np-mobileCartTotal">0 Gil</b></span><button data-open-cart>查看選擇</button></div>
-<div class="overlay" id="np-exampleOverlay" hidden><div class="example-dialog"><button type="button" class="close" data-close-example aria-label="關閉範例視窗"><span aria-hidden="true">×</span><span>關閉</span></button><div class="example-gallery"><div id="np-exampleThumbs" class="example-thumbs"></div><div class="example-stage"><img id="np-exampleMainImage" alt="拍立得範例"></div></div><div class="example-copy"><p class="eyebrow" id="np-exampleEyebrow">PHOTO EXAMPLES</p><div class="example-provider" id="np-exampleProvider"></div><h2 id="np-exampleTitle">作品範例</h2><p id="np-exampleDescription"></p><p class="example-note">實際成品依當日拍攝與設計為準。</p><button class="primary" id="np-exampleSelectProduct">選擇這項商品</button></div></div></div>
-<div class="overlay" id="np-successOverlay" hidden><div class="dialog success"><div class="seal">✓</div><p class="eyebrow">REGISTRATION COMPLETE</p><h2 id="np-successTitle">拍攝服務已登記</h2><p id="np-successMessage"></p><div class="success-guidance">等待期間可以自由活動、使用攝影棚，或暫時離店。請在安排時段前回到店內，女僕也會在拍攝前再次通知您。</div><div class="success-actions-v71"><button class="outline" data-close-success>知道了</button><button class="primary" data-show-orders>查看我的安排</button></div></div></div>
-<div class="overlay" id="np-confirmOrderOverlay" hidden><div class="dialog order-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="np-confirmOrderTitle"><button type="button" class="close" id="np-closeOrderConfirm" aria-label="關閉">×</button><p class="eyebrow">FINAL CONFIRMATION</p><h2 id="np-confirmOrderTitle">送出服務訂單前請再次確認</h2><p id="np-confirmRole" class="confirm-role"></p><div id="np-confirmOrderItems" class="confirm-order-items"></div><div class="cart-total"><span>合計</span><b id="np-confirmOrderTotal">0 Gil</b></div><p class="cart-note">請確認目前角色與選購內容；送出後將由女僕為您安排服務。</p><div class="confirm-actions"><button type="button" class="outline" id="np-cancelOrderConfirm">返回修改</button><button type="button" class="primary" id="np-confirmOrderSubmit">送出服務訂單</button></div></div></div>
+<div class="bottom-cart" id="np-bottomCart"><span><small id="np-mobileCartCount">尚未選擇</small><b id="np-mobileCartTotal">0 Gil</b></span><button data-open-cart>查看已選服務</button></div>
+<div class="overlay" id="np-exampleOverlay" hidden><div class="example-dialog"><button type="button" class="close" data-close-example aria-label="關閉範例視窗"><span aria-hidden="true">×</span><span>關閉</span></button><div class="example-gallery"><div id="np-exampleThumbs" class="example-thumbs"></div><div class="example-stage"><img id="np-exampleMainImage" alt="拍立得範例"></div></div><div class="example-copy"><p class="eyebrow" id="np-exampleEyebrow">PHOTO EXAMPLES</p><div class="example-provider" id="np-exampleProvider"></div><h2 id="np-exampleTitle">作品範例</h2><p id="np-exampleDescription"></p><p class="example-note">成品以當天的拍攝和設計為準。</p><button class="primary" id="np-exampleSelectProduct">選擇這項服務</button></div></div></div>
+<div class="overlay" id="np-successOverlay" hidden><div class="dialog success"><div class="seal">✓</div><p class="eyebrow">REGISTRATION COMPLETE</p><h2 id="np-successTitle">已登記拍攝</h2><p id="np-successMessage"></p><div class="success-guidance">等候時可以四處逛逛、使用攝影棚，也可以暫時離店。記得在預約時段前回來，女僕也會在拍攝前提醒您。</div><div class="success-actions-v71"><button class="outline" data-close-success>知道了</button><button class="primary" data-show-orders>查看拍攝安排</button></div></div></div>
+<div class="overlay" id="np-confirmOrderOverlay" hidden><div class="dialog order-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="np-confirmOrderTitle"><button type="button" class="close" id="np-closeOrderConfirm" aria-label="關閉">×</button><p class="eyebrow">FINAL CONFIRMATION</p><h2 id="np-confirmOrderTitle">確認紀念服務</h2><p id="np-confirmRole" class="confirm-role"></p><div id="np-confirmOrderItems" class="confirm-order-items"></div><div class="cart-total"><span>合計</span><b id="np-confirmOrderTotal">0 Gil</b></div><p class="cart-note">請看看角色和服務項目是否正確。送出後，女僕就會為您安排。</p><div class="confirm-actions"><button type="button" class="outline" id="np-cancelOrderConfirm">返回修改</button><button type="button" class="primary" id="np-confirmOrderSubmit">送出服務訂單</button></div></div></div>
 
 </div>
   </section>
@@ -358,8 +358,8 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     </header>
 
     <aside class="browse-only-notice" id="menuBrowseNotice" hidden>
-      <div><strong>今晚的菜單可以先慢慢看看</strong><span>若想送出餐點，請先回到入店頁領取號碼牌，與女僕會合後即可點餐。</span></div>
-      <button class="btn primary" id="menuBrowseToQueue" type="button">回到入店頁領號</button>
+      <div><strong>先看看今晚吃什麼</strong><span>想點餐的話，請先到入店頁領號。和女僕會合後，就能送出餐點。</span></div>
+      <button class="btn primary" id="menuBrowseToQueue" type="button">回去領號</button>
     </aside>
 
     <div class="order-category-bar" id="categoryNav" aria-label="菜單分類"></div>
@@ -367,22 +367,22 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     <div class="order-layout">
     <main class="panel menu-panel" id="cartPanel">
       <div class="menu-sync-row">
-        <div class="menu-sync-status" id="menuSyncStatus" aria-live="polite">女僕正在整理最新菜單…</div>
+        <div class="menu-sync-status" id="menuSyncStatus" aria-live="polite">正在更新菜單…</div>
         <button class="menu-refresh-btn" id="refreshMenuBtn" type="button">更新菜單</button>
       </div>
-      <div id="menuList"><span class="empty">菜單載入中...</span></div>
+      <div id="menuList"><span class="empty">正在讀取菜單…</span></div>
     </main>
 
     <aside class="order-summary">
     <div class="panel" id="orderDataPanel">
       <p class="summary-kicker">已選品項</p>
-      <h3>今晚點單</h3>
+      <h3>我的點單</h3>
       <div id="dinerRoster" class="diner-roster" style="display:none;"></div>
-      <div id="cartList"><span class="empty-cart">尚未選擇餐點</span></div>
+      <div id="cartList"><span class="empty-cart">還沒選餐點。點一下「＋」就能加入。</span></div>
     </div>
 
     <div class="panel" id="orderSubmitPanel">
-      <p class="summary-kicker">送單資訊</p>
+      <p class="summary-kicker">點餐人與備註</p>
       <div class="row">
         <input type="text" id="custName" maxlength="40" autocomplete="name" placeholder="角色名／稱呼">
       </div>
@@ -403,10 +403,10 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     <button class="magic-reminder-close" id="magicReminderClose" type="button" aria-label="關閉隱藏魔法提醒">× 關閉</button>
     <h2 id="magicReminderTitle">隱藏魔法</h2>
     <div class="magic-reminder-copy" id="magicReminderCopy">
-      <p>今晚的蛋包飯，好像還差一點什麼……<br>主人要不要和女僕一起，幫它補上一點魔法？</p>
-      <p>儀式完成之後，<br>我們就一起相信它變得更好吃了～</p>
+      <p>今晚的蛋包飯，好像還少了點什麼……<br>主人，要不要和女僕一起，替蛋包飯加點魔法？</p>
+      <p>等儀式結束，<br>我們就一起相信，蛋包飯真的變好吃了～ </p>
     </div>
-    <p class="magic-reminder-note">想點魔法，可以在菜單中選購。</p>
+    <p class="magic-reminder-note">想試試看嗎？菜單裡找得到「隱藏魔法」喔。</p>
     <button class="magic-reminder-done" id="magicReminderDone" type="button">知道了</button>
   </section>
 </div>
@@ -415,40 +415,40 @@ input:focus{outline:none;border-color:var(--gold-dim);}
   <div class="photo-prompt-dialog">
     <button class="photo-prompt-close" id="closePhotoPrompt" type="button" aria-label="關閉拍立得提醒">×</button>
     <div class="photo-prompt-kicker">PHOTO &amp; MEMORY</div>
-    <h2 id="photoPromptTitle">還想留下今晚的紀念嗎？</h2>
-    <p>女僕已收到您的餐點。若想留下今晚的紀念，現在可以前往拍攝／紀念服務區。</p>
+    <h2 id="photoPromptTitle">想拍張照，留個紀念嗎？</h2>
+    <p>女僕收到您的點單囉！現在可以到「拍攝與紀念」挑選喜歡的服務。</p>
     <div class="photo-prompt-actions">
       <button class="btn ghost" id="photoPromptLater" type="button">稍後再看</button>
-      <button class="btn primary photo-inline-button" id="photoPromptGo" type="button">前往拍攝／紀念服務</button>
+      <button class="btn primary photo-inline-button" id="photoPromptGo" type="button">前往拍攝與紀念</button>
     </div>
   </div>
 </div>
-<button class="first-visit-fab" id="openGuide" type="button" aria-haspopup="dialog"><span>第一次來訪？</span><strong>查看入店流程</strong><small>點擊開啟</small></button>
+<button class="first-visit-fab" id="openGuide" type="button" aria-haspopup="dialog"><span>第一次來曇時？</span><strong>入店流程</strong><small>展開說明</small></button>
 <div class="guide-overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
   <section class="guide-dialog">
     <button class="guide-close" id="closeGuide" type="button" aria-label="關閉來店指南">×</button>
     <p class="guide-kicker">FIRST VISIT · TONIGHT</p>
-    <h2 id="guideTitle">第一次來到曇時嗎？</h2>
-    <p class="guide-intro">主人與大小姐請放心，今晚只要跟著以下步驟，就能輕鬆完成候位、點餐與紀念服務。</p>
+    <h2 id="guideTitle">第一次來曇時嗎？</h2>
+    <p class="guide-intro">主人、大小姐，從領號到點餐、拍照，跟著這幾步就好。</p>
     <ol class="guide-list">
-      <li><strong>領取號碼牌</strong><span>由一位代表登記本桌成員並領取候位號碼；女僕準備好後會在遊戲內與您會合。</span></li>
-      <li><strong>把通行密碼交給同行者</strong><span>領號完成後會取得六位數本桌密碼。同行者不必重新領號，輸入同一組密碼即可加入。</span></li>
-      <li><strong>入座後開始點餐</strong><span>一位代表可以替整桌點餐；同行者也能以自己的角色加入同桌，自行送出想享用的餐點。</span></li>
-      <li><strong>繼續加點請沿用原桌</strong><span>送出第一張訂單後仍可繼續加點，請使用原本的號碼牌與本桌身分，不需要再次領號。</span></li>
-      <li><strong>挑選今晚的紀念</strong><span>送出餐點後即可選購拍攝與紀念服務；安排完成時，頁面會顯示拍攝時段，女僕也會再通知您。</span></li>
-      <li><strong>離店前確認本次消費</strong><span>餐點、紀念服務與目前狀態都會整理在「本次消費」，若有追加訂單也會一併更新。</span></li>
+      <li><strong>領取號碼牌</strong><span>請一位代表登記整桌的成員並領號。女僕準備好後，會在遊戲裡找您。</span></li>
+      <li><strong>分享本桌密碼</strong><span>領號後會拿到六位數密碼。朋友用這組密碼就能加入同一桌，不用另外領號。</span></li>
+      <li><strong>入座後開始點餐</strong><span>可以由一位代表替大家點餐，朋友也能用自己的角色加入這桌，自己點餐。</span></li>
+      <li><strong>留在原桌加點</strong><span>第一筆餐點送出後，用原本的號碼牌和角色就能繼續加點。</span></li>
+      <li><strong>拍張照，留個紀念</strong><span>送出餐點就能預約拍攝與紀念服務。排好時段後，頁面會顯示時間，女僕也會通知您。</span></li>
+      <li><strong>離店前核對消費</strong><span>「本次消費」會列出餐點、紀念服務和進度，加點也會一起更新。</span></li>
     </ol>
-    <div class="guide-footer"><button class="btn primary" id="guideDone" type="button">我知道今晚怎麼進行了</button></div>
+    <div class="guide-footer"><button class="btn primary" id="guideDone" type="button">知道了</button></div>
   </section>
 </div>
 
 <div class="flow-overlay" id="queueSuccessOverlay" role="dialog" aria-modal="true" aria-labelledby="queueSuccessTitle" hidden>
   <section class="flow-dialog queue-success-dialog">
     <div class="flow-seal">✓</div><p class="flow-kicker">WELCOME TO TONIGHT</p>
-    <h2 id="queueSuccessTitle">號碼牌領取完成</h2>
-    <p>女僕已收到您的來店登記，請留意遊戲內的招呼。</p>
+    <h2 id="queueSuccessTitle">領到號碼牌囉！</h2>
+    <p>女僕已收到登記，請留意遊戲裡的招呼。</p>
     <div class="queue-success-ticket"><span>候位號碼</span><strong id="queueSuccessNumber">A000</strong></div>
-    <div class="queue-success-code"><span>本桌通行密碼</span><strong id="queueSuccessCode">取得中…</strong><small>同行的主人與大小姐不必重新領號，請把這組密碼分享給同行者。</small></div>
+    <div class="queue-success-code"><span>本桌密碼</span><strong id="queueSuccessCode">取得中…</strong><small>把密碼分享給同行的主人與大小姐，他們就不用再領號囉。</small></div>
     <p class="flow-status" id="queueSuccessStatus" aria-live="polite"></p>
     <div class="flow-actions"><button class="btn ghost" id="queueSuccessCopy" type="button" disabled>複製密碼</button><button class="btn primary" id="queueSuccessDone" type="button">知道了</button></div>
   </section>
@@ -457,10 +457,10 @@ input:focus{outline:none;border-color:var(--gold-dim);}
 <div class="flow-overlay" id="orderSuccessOverlay" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle" hidden>
   <section class="flow-dialog order-success-dialog">
     <div class="flow-seal">✓</div><p class="flow-kicker">ORDER RECEIVED</p>
-    <h2 id="orderSuccessTitle">餐點訂單已收到</h2>
-    <p>女僕已收下您的點單 <strong id="successNumber"></strong>。請稍候片刻，今晚也可以繼續使用原本的本桌身分加點。</p>
+    <h2 id="orderSuccessTitle">女僕收到您的點單囉！</h2>
+    <p>訂單 <strong id="successNumber"></strong> 已送出。想加點的話，留在這桌繼續點餐就好。</p>
     <div class="order-next-steps"><span>接下來想做什麼？</span><small>不需要重新領取號碼牌。</small></div>
-    <div class="flow-actions three"><button class="btn ghost" id="newOrderBtn" type="button">繼續加點</button><button class="btn ghost" id="orderSuccessPhoto" type="button">拍攝／紀念服務</button><button class="btn primary" id="showVisitTotal" type="button">本次消費</button></div>
+    <div class="flow-actions three"><button class="btn ghost" id="newOrderBtn" type="button">繼續加點</button><button class="btn ghost" id="orderSuccessPhoto" type="button">拍攝與紀念</button><button class="btn primary" id="showVisitTotal" type="button">本次消費</button></div>
   </section>
 </div>
 
@@ -539,7 +539,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var ticket=document.getElementById('photoVisitTicket');
     if(ticket)ticket.textContent=activeVisit&&activeVisit.queueNumber?'候位 '+activeVisit.queueNumber:'本桌服務';
     var gate=document.getElementById('photoPurchaseGate'),enabled=hasDiningOrderForPhoto();
-    if(gate){gate.classList.toggle('is-open',enabled);gate.innerHTML=enabled?'<strong>現在可選購</strong><span>需要安排時間的服務，送出後會通知時段。</span>':'<strong>可先瀏覽</strong><span>送出餐點訂單後，即可選購本場服務。</span>'}
+    if(gate){gate.classList.toggle('is-open',enabled);gate.innerHTML=enabled?'<strong>現在可選購</strong><span>需要預約時段的服務，送出後會再通知您時間。</span>':'<strong>先看看有哪些服務</strong><span>送出餐點後，就能預約今晚的服務。</span>'}
     window.CafeGuestUpdates?.photoAvailability(activeVisitId,Boolean(activeVisitId && enabled && operationStatus.isOpen!==false),['orderSuccessPhoto','photoTab']);
     if(module){module.setPurchaseEnabled(enabled);if(code&&current)module.connect(code,current,activeVisitId)}
   }
@@ -658,14 +658,14 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       for(const value of normalizeAssignments(cart[id])){
         if(value==='全桌共享'){shared=true;continue}
         if(!value||value==='尚未指定'||!allowed.includes(value)){
-          return '請為每份餐點選擇用餐者。若要一起享用，請選「全桌共享」。';
+          return '請選好每一份餐點是給誰的。大家一起吃的話，請選「全桌共享」。';
         }
         if(value.length>40&&value.includes('｜')){
-          return '同名角色的姓名與伺服器超過 40 字，請聯絡女僕協助，或選「全桌共享」後請店員核對。';
+          return '同名角色的姓名和伺服器合計超過 40 字。請找女僕協助，或選「全桌共享」再請店員核對。';
         }
       }
     }
-    if(shared&&!confirm('「全桌共享」的餐點不會自動計入個人抽獎資格。需要累積抽獎資格，請返回選擇用餐者。仍要送出嗎？'))return '已保留餐點，請確認用餐者。';
+    if(shared&&!confirm('「全桌共享」不會自動計入個人抽獎資格。想累積資格，請返回選擇用餐者。仍要送出嗎？'))return '餐點已保留，請再確認用餐者。';
     return '';
   }
   function currentDiners(){
@@ -740,7 +740,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       }else{
         firebase.auth().signInAnonymously().catch(function(){
           markSiteReady('auth');
-          document.getElementById('configWarn').textContent='今晚的服務頁暫時無法開啟，請重新整理；若仍無法使用，請讓女僕為您協助。';
+          document.getElementById('configWarn').textContent='服務頁暫時打不開。請重新整理，還是打不開的話，請找女僕幫忙。';
           document.getElementById('configWarn').style.display='block';
         });
       }
@@ -752,7 +752,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     });
 
     menuRef.on('value', applyMenuSnapshot, function(){
-      setMenuSyncStatus('菜單暫時無法即時更新，請按「立即更新菜單」。', true);
+      setMenuSyncStatus('菜單暫時無法同步，請按「更新菜單」。', true);
       refreshMenuSnapshot();
     });
 
@@ -806,8 +806,8 @@ input:focus{outline:none;border-color:var(--gold-dim);}
 
   function visitOrderStatus(status,task){
     var delivery=task&&task.taskType==='delivery';
-    if(status==='pending') return delivery?'已完成下訂・完成後由女僕交付':'已完成下訂・時段將由遊戲內私訊通知';
-    return{shooting:'已完成下訂・拍攝安排進行中',completed:'服務已完成',delivered:'已完成並交付',deferred:'已完成下訂・時段將另行通知',no_show:'已完成下訂・請聯絡女僕確認',cancelled:'此項服務已取消'}[status]||'已完成下訂';
+    if(status==='pending') return delivery?'已預訂，完成後由女僕交給您':'已預訂，拍攝時間會透過遊戲私訊通知您';
+    return{shooting:'已預訂，正在安排拍攝',completed:'服務已完成',delivered:'已完成並交付',deferred:'已預訂，時段會另行通知',no_show:'已預訂，請找女僕確認',cancelled:'此項服務已取消'}[status]||'已完成下訂';
   }
 
   function addMemberAmount(totals,label,amount){
@@ -822,17 +822,17 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var dining=Array.isArray(visitReceipt.dining)?visitReceipt.dining:Object.values(visitReceipt.dining||{}),photos=Array.isArray(visitReceipt.photo)?visitReceipt.photo:Object.values(visitReceipt.photo||{}),diningRows=[],memberTotals={};
     photoMemberLabels().forEach(function(label){var name=dinerDisplay(label,photoMemberLabels());if(name&&!Object.prototype.hasOwnProperty.call(memberTotals,name))memberTotals[name]=0});
     dining.forEach(function(order){var indicator=window.CafeGuestUpdates?.deliveryLine(order);if(indicator)diningRows.push(indicator);(Array.isArray(order.items)?order.items:Object.values(order.items||{})).forEach(function(item){var qty=Number(item.qty||0),unit=Number(item.price||0)+Number(item.addon&&item.addon.price||0),amount=unit*qty,name=escapeHtml(item.name||'餐點')+' × '+qty+(item.addon?' ＋ '+escapeHtml(item.addon.label):'');diningRows.push('<div class="visit-total-line"><span>'+name+'</span><b>'+fmtGil(amount)+'</b></div>');var assignments=Array.isArray(item.assignments)?item.assignments:[];for(var i=0;i<qty;i++)addMemberAmount(memberTotals,assignments[i]||'尚未指定',unit)})});
-    var photoRows=photos.map(function(task){var delivery=task.taskType==='delivery',when=delivery?'完成後由女僕交付':task.roundId?((task.roundLabel||'拍攝時段')+' '+(task.startTime||'')+'–'+(task.endTime||'')):'拍攝時段安排中',member=dinerDisplay(task.memberLabel,photoMemberLabels())||'本桌主人',maid=task.maidName||'由女僕安排',updated=!delivery&&task.scheduleUpdatedAt&&task.previousRoundId&&task.previousRoundId!==task.roundId,previous=(task.previousRoundLabel||'原時段')+' '+(task.previousStartTime||'')+'–'+(task.previousEndTime||''),updateLine=updated?'<div class="visit-photo-update"><strong>拍攝時間已更新</strong><span>原 '+escapeHtml(previous)+' → 新 '+escapeHtml(when)+'</span></div>':'';addMemberAmount(memberTotals,task.memberLabel||'尚未指定',Number(task.price||0));return'<article class="visit-photo-card"><div class="visit-photo-card-head"><div><small>'+escapeHtml(member)+'</small><h4>'+escapeHtml(task.productName||'拍攝／紀念服務')+'</h4></div><span class="visit-photo-status">'+escapeHtml(visitOrderStatus(task.status,task))+'</span></div><dl><div><dt>對應女僕</dt><dd>'+escapeHtml(maid)+'</dd></div><div><dt>'+ (delivery?'交付安排':'拍攝時段') +'</dt><dd>'+escapeHtml(when)+'</dd></div><div><dt>金額</dt><dd>'+fmtGil(Number(task.price||0))+'</dd></div></dl>'+updateLine+'</article>'});
+    var photoRows=photos.map(function(task){var delivery=task.taskType==='delivery',when=delivery?'完成後由女僕交付':task.roundId?((task.roundLabel||'拍攝時段')+' '+(task.startTime||'')+'–'+(task.endTime||'')):'拍攝時段安排中',member=dinerDisplay(task.memberLabel,photoMemberLabels())||'本桌主人',maid=task.maidName||'由女僕安排',updated=!delivery&&task.scheduleUpdatedAt&&task.previousRoundId&&task.previousRoundId!==task.roundId,previous=(task.previousRoundLabel||'原時段')+' '+(task.previousStartTime||'')+'–'+(task.previousEndTime||''),updateLine=updated?'<div class="visit-photo-update"><strong>拍攝時間已更新</strong><span>原 '+escapeHtml(previous)+' → 新 '+escapeHtml(when)+'</span></div>':'';addMemberAmount(memberTotals,task.memberLabel||'尚未指定',Number(task.price||0));return'<article class="visit-photo-card"><div class="visit-photo-card-head"><div><small>'+escapeHtml(member)+'</small><h4>'+escapeHtml(task.productName||'拍攝與紀念')+'</h4></div><span class="visit-photo-status">'+escapeHtml(visitOrderStatus(task.status,task))+'</span></div><dl><div><dt>對應女僕</dt><dd>'+escapeHtml(maid)+'</dd></div><div><dt>'+ (delivery?'交付安排':'拍攝時段') +'</dt><dd>'+escapeHtml(when)+'</dd></div><div><dt>金額</dt><dd>'+fmtGil(Number(task.price||0))+'</dd></div></dl>'+updateLine+'</article>'});
     var memberOrder=photoMemberLabels().map(label=>dinerDisplay(label,photoMemberLabels())).filter(Boolean),special=['全桌共享','尚未指定'];Object.keys(memberTotals).forEach(function(name){if(memberOrder.indexOf(name)===-1&&special.indexOf(name)===-1)memberOrder.push(name)});special.forEach(function(name){if(memberTotals[name])memberOrder.push(name)});
-    if(memberHost)memberHost.innerHTML='<strong>個人購買金額</strong><div>'+memberOrder.map(function(name){return'<span><b>'+escapeHtml(name)+'</b> '+fmtGil(memberTotals[name]||0)+'</span>'}).join('')+'</div><small>依點餐時選擇的用餐者與服務角色計算；全桌共享及尚未指定不會平均分攤。</small>';
-    var diningTotal=Number(visitReceipt.diningTotal||0),photoTotal=Number(visitReceipt.photoTotal||0),paid=visitReceipt.paymentStatus==='settled'&&visitReceipt.paymentAttention!==true;document.getElementById('visitDiningTotal').textContent=fmtGil(diningTotal);document.getElementById('visitPhotoTotal').textContent=fmtGil(photoTotal);document.getElementById('visitGrandTotal').textContent=fmtGil(diningTotal+photoTotal);if(payment)payment.innerHTML=visitReceipt.paymentAttention===true?'<span class="needs-attention">結清後有新增訂單</span><small>請讓女僕再次為您確認新增的消費。</small>':(paid?'<span class="is-settled">本桌已結清</span><small>若繼續加點，新增內容會重新列入待結清。</small>':'<span>本桌尚未結清</span><small>餐點送達後，女僕會為您確認今晚的消費。</small>');alertHost.innerHTML=visitReceipt.paymentAttention===true?'<p class="visit-total-alert">⚠ 主人／大小姐，結清後有新的餐點或服務，離店前請再次與女僕確認。</p>':'';details.innerHTML='<section class="visit-total-section"><h3>餐點</h3>'+(diningRows.join('')||'<p class="visit-total-empty">尚無餐點訂單。</p>')+'</section><section class="visit-total-section"><h3>拍攝／紀念服務</h3>'+(photoRows.join('')||'<p class="visit-total-empty">尚無拍攝或紀念服務訂單。</p>')+'</section>';
+    if(memberHost)memberHost.innerHTML='<strong>個人購買金額</strong><div>'+memberOrder.map(function(name){return'<span><b>'+escapeHtml(name)+'</b> '+fmtGil(memberTotals[name]||0)+'</span>'}).join('')+'</div><small>依每份餐點的用餐者和服務對象分別計算。「全桌共享」和「尚未指定」的金額不會平分。</small>';
+    var diningTotal=Number(visitReceipt.diningTotal||0),photoTotal=Number(visitReceipt.photoTotal||0),paid=visitReceipt.paymentStatus==='settled'&&visitReceipt.paymentAttention!==true;document.getElementById('visitDiningTotal').textContent=fmtGil(diningTotal);document.getElementById('visitPhotoTotal').textContent=fmtGil(photoTotal);document.getElementById('visitGrandTotal').textContent=fmtGil(diningTotal+photoTotal);if(payment)payment.innerHTML=visitReceipt.paymentAttention===true?'<span class="needs-attention">結清後有新增訂單</span><small>請再和女僕核對加點的金額。</small>':(paid?'<span class="is-settled">本桌已結清</span><small>如果繼續加點，新增的餐點或服務需要另外結清。</small>':'<span>本桌尚未結清</span><small>送餐後，女僕會和您核對今晚的消費。</small>');alertHost.innerHTML=visitReceipt.paymentAttention===true?'<p class="visit-total-alert">結清後又加點了餐點或服務，離店前請再和女僕核對金額。</p>':'';details.innerHTML='<section class="visit-total-section"><h3>餐點</h3>'+(diningRows.join('')||'<p class="visit-total-empty">尚無餐點訂單。</p>')+'</section><section class="visit-total-section"><h3>拍攝與紀念</h3>'+(photoRows.join('')||'<p class="visit-total-empty">還沒預約拍攝或紀念服務。</p>')+'</section>';
     window.CafeGuestUpdates?.deliveryMotion(activeVisitId,dining,details);
   }
 
   function fetchVisitTotal(showLoading){
     if(!activeVisitId||!getVisitReceiptFn||visitReceiptBusy)return Promise.resolve();
     visitReceiptBusy=true;if(showLoading)document.getElementById('visitTotalStatus').textContent='正在更新本桌消費…';
-    return getVisitReceiptFn({visitId:activeVisitId}).then(function(result){visitReceipt=result&&result.data||null;renderVisitTotal();renderPhotoEntry();syncNativePhoto();document.getElementById('visitTotalStatus').textContent='已更新・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}).catch(function(error){if(showLoading)document.getElementById('visitTotalStatus').textContent='暫時無法取得消費明細，請稍後再試。';console.warn('visit total',error)}).finally(function(){visitReceiptBusy=false});
+    return getVisitReceiptFn({visitId:activeVisitId}).then(function(result){visitReceipt=result&&result.data||null;renderVisitTotal();renderPhotoEntry();syncNativePhoto();document.getElementById('visitTotalStatus').textContent='已更新・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}).catch(function(error){if(showLoading)document.getElementById('visitTotalStatus').textContent='暫時查不到消費明細，請稍後再試。';console.warn('visit total',error)}).finally(function(){visitReceiptBusy=false});
   }
 
   function setGuestTab(orderingEnabled, showOrder, showTotal, showPhoto){activeGuestView=showPhoto?'photo':showTotal?'total':showOrder?'order':'queue';
@@ -899,7 +899,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     ids.sort(function(a,b){
       return String((staffRoster[a]||{}).name||'').localeCompare(String((staffRoster[b]||{}).name||''),'zh-Hant');
     });
-    select.innerHTML = '<option value="">由今晚方便的女僕為您服務（等待較短）</option>' + ids.map(function(id){
+    select.innerHTML = '<option value="">不指定，請有空的女僕接待（等候時間較短）</option>' + ids.map(function(id){
       return '<option value="'+escapeHtml(id)+'">希望由 '+escapeHtml((staffRoster[id]||{}).name||'未命名女僕')+' 接待（可能等候較久）</option>';
     }).join('');
     if(ids.indexOf(selected)!==-1) select.value = selected;
@@ -979,11 +979,11 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var legacyService = activeVisit.status==='special_service';
     var assigned = activeVisit.status==='assigned' || activeVisit.status==='serving';
     document.getElementById('visitStatusBadge').textContent = legacyService ? '服務即將完成' : (assigned ? (activeVisit.status==='serving'?'女僕服務中':'女僕已準備') : '候位中');
-    document.getElementById('visitStatusTitle').textContent = legacyService ? '今晚的桌邊服務即將完成' : (assigned ? '女僕已準備為您服務' : '女僕正在依序為主人與大小姐準備');
+    document.getElementById('visitStatusTitle').textContent = legacyService ? '今晚的桌邊服務即將完成' : (assigned ? '女僕已準備為您服務' : '女僕正依序為大家準備');
     document.getElementById('visitAssignee').textContent = (assigned||legacyService) ? '今晚女僕｜'+(activeVisit.assignedStaffName||'女僕') : '';
     window.CafeMotion?.reception(activeVisitId,activeVisit.status);
-    document.getElementById('visitStatusMeta').textContent = legacyService ? '如仍有餐點或服務需要確認，請直接告知今晚為您服務的女僕。' : (assigned ? '請留意遊戲內的招呼；與女僕會合後即可在下方點餐。' : '候位號碼已領取｜同行 '+Number(activeVisit.partySize||1)+' 人');
-    document.getElementById('visitStatusHelp').textContent = legacyService ? '拍攝／紀念服務請至上方服務分頁選購。' : (assigned ? '若需要暫時離開或結束本次服務，請直接告知女僕。' : (activeVisit.preferredStaffName ? '您希望由 '+activeVisit.preferredStaffName+' 為您服務，因此等待時間可能較長。' : '請先留在店內候位區，輪到時女僕會在遊戲內向您打招呼。'));
+    document.getElementById('visitStatusMeta').textContent = legacyService ? '還有餐點或服務要確認嗎？請直接告訴接待您的女僕。' : (assigned ? '請留意遊戲裡的招呼。和女僕會合後，就能在下方點餐。' : '候位號碼已領取｜同行 '+Number(activeVisit.partySize||1)+' 人');
+    document.getElementById('visitStatusHelp').textContent = legacyService ? '想預約拍攝或紀念服務，請點上方的「拍攝與紀念」。' : (assigned ? '想暫時離開或結束服務，請先告訴女僕。' : (activeVisit.preferredStaffName ? '您希望由 '+activeVisit.preferredStaffName+' 為您服務，因此等待時間可能較長。' : '請在店內候位區稍等。輪到您時，女僕會在遊戲裡向您打招呼。'));
     document.getElementById('sharedTableLinkCard').style.display=activeVisit.ownerUid===currentVisitorUid?'':'none';
     if(activeVisit.ownerUid===currentVisitorUid) ensureTableShareCode();
     document.getElementById('cancelVisitQueue').style.display = activeVisit.status==='waiting'&&activeVisit.ownerUid===currentVisitorUid ? 'inline-block' : 'none';
@@ -1059,7 +1059,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
   });
   document.getElementById('forgetRecoveredVisit').addEventListener('click',forgetLocalVisit);
   document.getElementById('forgetVisitSession').addEventListener('click',function(){
-    if(confirm('要切換角色或加入其他桌嗎？\n尚未送出的餐點會清空；原候位與已送出的訂單不受影響。')) forgetLocalVisit();
+    if(confirm('要換角色或加入別桌嗎？尚未送出的餐點會清空，原本的候位和已送出的訂單都會保留。')) forgetLocalVisit();
   });
 
   document.getElementById('joinVisitQueue').addEventListener('click', function(){
@@ -1074,9 +1074,9 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       if(!hasCharacterName(companionName)){ err.textContent='請填寫同行者 '+(companionIndex+2)+' 的角色名稱'; err.style.display='block'; return; }
       if(!companionWorld){ err.textContent='請選擇同行者 '+(companionIndex+2)+' 所在的伺服器'; err.style.display='block'; return; }
     }
-    if(operationStatus.isOpen===false){ err.textContent='本場接待已結束，目前無法領取候位號碼'; err.style.display='block'; return; }
-    if(!currentVisitorUid){ err.textContent='正在為您準備入店資料，請稍候再試'; err.style.display='block'; return; }
-    if(!visitsRef){ err.textContent='目前無法連上候位服務，請稍後再試'; err.style.display='block'; return; }
+    if(operationStatus.isOpen===false){ err.textContent='今晚的接待已結束，現在無法領號。'; err.style.display='block'; return; }
+    if(!currentVisitorUid){ err.textContent='正在準備入店資料，請稍後再試。'; err.style.display='block'; return; }
+    if(!visitsRef){ err.textContent='暫時連不上候位服務，請稍後再試。'; err.style.display='block'; return; }
     err.style.display='none';
     var btn=this; btn.disabled=true; btn.textContent='正在領號…';
     var day=visitDateKey();
@@ -1128,16 +1128,16 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       var code=String((error&&error.code)||'').toLowerCase();
       var message=String((error&&error.message)||'').toLowerCase();
       if(code.indexOf('permission')!==-1 || message.indexOf('permission')!==-1){
-        err.textContent='暫時無法完成領號，請讓女僕為您協助。';
+        err.textContent='暫時無法領號，請找女僕幫忙。';
       }else if(code.indexOf('network')!==-1 || message.indexOf('network')!==-1){
-        err.textContent='目前網路連線不穩定，請確認連線後再試一次';
+        err.textContent='網路不太穩，請確認連線後再試一次。';
       }else if(message.indexOf('queue-number')!==-1){
-        err.textContent='暫時無法取得候位號碼，請讓女僕為您協助';
+        err.textContent='暫時拿不到號碼牌，請找女僕幫忙。';
       }else{
-        err.textContent='暫時無法完成候位，請讓女僕為您協助';
+        err.textContent='暫時無法登記候位，請找女僕幫忙。';
       }
       err.style.display='block';
-    }).finally(function(){ btn.disabled=false; btn.textContent='領取候位號碼'; renderOperationStatus(); });
+    }).finally(function(){ btn.disabled=false; btn.textContent='領取號碼牌'; renderOperationStatus(); });
   });
 
   document.getElementById('cancelVisitQueue').addEventListener('click', function(){
@@ -1145,37 +1145,37 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     if(!confirm('確定取消候位並改為自由參觀嗎？')) return;
     visitsRef.child(activeVisitId).update({status:'cancelled',cancelledAt:Date.now(),updatedAt:Date.now()});
   });
-  function friendlyCallableError(err,fallback){var code=String(err&&err.code||'').toLowerCase();if(code.indexOf('permission')!==-1)return '目前無法取得本桌資料，請由領取號碼牌的人重新開啟此頁。';if(code.indexOf('network')!==-1||code.indexOf('unavailable')!==-1)return '網路連線不穩定，請稍後再試。';return fallback}
+  function friendlyCallableError(err,fallback){var code=String(err&&err.code||'').toLowerCase();if(code.indexOf('permission')!==-1)return '暫時查不到本桌資料，請領號的朋友重新開啟這一頁。';if(code.indexOf('network')!==-1||code.indexOf('unavailable')!==-1)return '網路連線不穩定，請稍後再試。';return fallback}
   function ensureTableShareCode(){
     if(!activeVisitId||!createSharedTableCodeFn)return Promise.resolve('');
     if(tableShareVisitId===activeVisitId&&tableShareCode){document.getElementById('sharedTableShareCode').textContent=tableShareCode;document.getElementById('copySharedTableCode').disabled=false;return Promise.resolve(tableShareCode)}
     if(tableShareLoading&&tableSharePromise)return tableSharePromise;
     tableShareLoading=true;document.getElementById('sharedTableShareCode').textContent='取得中…';document.getElementById('tableAccessStatus').textContent='';
-    tableSharePromise=createSharedTableCodeFn({visitId:activeVisitId}).then(function(res){tableShareCode=String(res.data&&res.data.shareCode||'');tableShareVisitId=activeVisitId;try{localStorage.setItem('lephemereTableCode:'+activeVisitId,tableShareCode)}catch(_){}syncNativePhoto();if(!/^\d{6}$/.test(tableShareCode))throw new Error('missing-code');document.getElementById('sharedTableShareCode').textContent=tableShareCode;document.getElementById('copySharedTableCode').disabled=false;return tableShareCode}).catch(function(err){document.getElementById('sharedTableShareCode').textContent='暫時無法取得';document.getElementById('tableAccessStatus').textContent=friendlyCallableError(err,'暫時無法取得本桌通行密碼，請稍後重新整理。');return''}).finally(function(){tableShareLoading=false;tableSharePromise=null});return tableSharePromise
+    tableSharePromise=createSharedTableCodeFn({visitId:activeVisitId}).then(function(res){tableShareCode=String(res.data&&res.data.shareCode||'');tableShareVisitId=activeVisitId;try{localStorage.setItem('lephemereTableCode:'+activeVisitId,tableShareCode)}catch(_){}syncNativePhoto();if(!/^\d{6}$/.test(tableShareCode))throw new Error('missing-code');document.getElementById('sharedTableShareCode').textContent=tableShareCode;document.getElementById('copySharedTableCode').disabled=false;return tableShareCode}).catch(function(err){document.getElementById('sharedTableShareCode').textContent='暫時無法取得';document.getElementById('tableAccessStatus').textContent=friendlyCallableError(err,'暫時查不到本桌密碼，請稍後重新整理。');return''}).finally(function(){tableShareLoading=false;tableSharePromise=null});return tableSharePromise
   }
   function copyTableCode(status){
     if(!/^\d{6}$/.test(tableShareCode))return;
-    var done=function(){if(status)status.textContent='本桌通行密碼已複製，可以分享給同行者。'};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tableShareCode).then(done).catch(function(){window.prompt('請複製本桌通行密碼',tableShareCode)});else window.prompt('請複製本桌通行密碼',tableShareCode);
+    var done=function(){if(status)status.textContent='密碼已複製，可以分享給朋友囉。'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tableShareCode).then(done).catch(function(){window.prompt('請複製本桌密碼',tableShareCode)});else window.prompt('請複製本桌密碼',tableShareCode);
   }
   function showQueueSuccess(visit){
     var overlay=document.getElementById('queueSuccessOverlay'),code=document.getElementById('queueSuccessCode'),copy=document.getElementById('queueSuccessCopy'),status=document.getElementById('queueSuccessStatus');
-    document.getElementById('queueSuccessNumber').textContent=visit&&visit.queueNumber||'—';code.textContent='取得中…';copy.disabled=true;status.textContent='女僕正在準備本桌通行密碼…';overlay.hidden=false;
-    ensureTableShareCode().then(function(value){if(!overlay.hidden){code.textContent=value||'暫時無法取得';copy.disabled=!value;status.textContent=value?'請將密碼分享給同行的主人與大小姐。':'可稍後在候位卡片中重新取得密碼。'}});
+    document.getElementById('queueSuccessNumber').textContent=visit&&visit.queueNumber||'—';code.textContent='取得中…';copy.disabled=true;status.textContent='正在準備本桌密碼…';overlay.hidden=false;
+    ensureTableShareCode().then(function(value){if(!overlay.hidden){code.textContent=value||'暫時無法取得';copy.disabled=!value;status.textContent=value?'請把密碼分享給同行的主人與大小姐。':'稍後也可以回到候位卡查看密碼。'}});
   }
   document.getElementById('copySharedTableCode').addEventListener('click',function(){
     if(!activeVisit||!tableShareCode)return;var status=document.getElementById('tableAccessStatus');copyTableCode(status);
   });
   document.getElementById('joinSharedTable').addEventListener('click',function(){
     var code=document.getElementById('sharedTableCode').value.trim(),status=document.getElementById('sharedTableStatus'),btn=this;
-    if(!/^\d{6}$/.test(code)){status.textContent='請輸入六位數本桌通行密碼。';return}
-    if(!joinSharedTableFn){status.textContent='目前無法連上本桌，請稍後再試。';return}
-    btn.disabled=true;status.textContent='正在確認本桌通行密碼…';
-    joinSharedTableFn({shareCode:code}).then(function(res){var d=res.data||{};if(!d.challenge||!Array.isArray(d.members))throw new Error('沒有取得本桌角色');sharedJoinChallenge=d.challenge;document.getElementById('sharedMemberSelect').innerHTML=d.members.map(function(member){return '<option value="'+escapeHtml(member)+'">'+escapeHtml(dinerDisplay(member,d.members))+'</option>';}).join('');document.getElementById('sharedMemberForm').style.display='block';btn.style.display='none';status.textContent='請選擇您在本桌使用的角色。'}).catch(function(){sharedJoinChallenge='';document.getElementById('sharedMemberForm').style.display='none';status.textContent='本桌通行密碼不正確或已失效，請重新確認。'}).finally(function(){btn.disabled=false});
+    if(!/^\d{6}$/.test(code)){status.textContent='請輸入六位數的本桌密碼。';return}
+    if(!joinSharedTableFn){status.textContent='暫時連不上這桌，請稍後再試。';return}
+    btn.disabled=true;status.textContent='正在確認本桌密碼…';
+    joinSharedTableFn({shareCode:code}).then(function(res){var d=res.data||{};if(!d.challenge||!Array.isArray(d.members))throw new Error('沒有取得本桌角色');sharedJoinChallenge=d.challenge;document.getElementById('sharedMemberSelect').innerHTML=d.members.map(function(member){return '<option value="'+escapeHtml(member)+'">'+escapeHtml(dinerDisplay(member,d.members))+'</option>';}).join('');document.getElementById('sharedMemberForm').style.display='block';btn.style.display='none';status.textContent='請選擇您在這桌使用的角色。'}).catch(function(){sharedJoinChallenge='';document.getElementById('sharedMemberForm').style.display='none';status.textContent='密碼有誤或已失效，請再和領號的朋友確認。'}).finally(function(){btn.disabled=false});
   });
   document.getElementById('confirmSharedMember').addEventListener('click',function(){
     if(!sharedJoinChallenge)return;var member=document.getElementById('sharedMemberSelect').value,status=document.getElementById('sharedTableStatus'),btn=this;btn.disabled=true;status.textContent='正在為您加入本桌…';
-    joinSharedTableFn({challenge:sharedJoinChallenge,memberLabel:member}).then(function(res){var d=res.data||{};if(!d.visitId)throw new Error('沒有取得本桌資料');sharedMemberLabel=d.memberLabel||member;activeVisitId=d.visitId;tableShareCode=String(document.getElementById('sharedTableCode').value||'').trim();tableShareVisitId=d.visitId;try{localStorage.setItem('lephemereTableCode:'+d.visitId,tableShareCode)}catch(_){}activeVisitSessionId=d.visitId;localStorage.setItem('lephemereActiveVisitId',d.visitId);localStorage.setItem('lephemereSharedMember:'+d.visitId,sharedMemberLabel);sessionStorage.setItem('lephemereActiveVisitSessionId',d.visitId);visitRecoveryPending=false;sharedJoinChallenge='';watchActiveVisit(d.visitId);status.textContent='已加入本桌。';}).catch(function(){sharedJoinChallenge='';document.getElementById('sharedMemberForm').style.display='none';document.getElementById('joinSharedTable').style.display='';status.textContent='確認時間已逾時，請重新輸入本桌通行密碼。';}).finally(function(){btn.disabled=false;});
+    joinSharedTableFn({challenge:sharedJoinChallenge,memberLabel:member}).then(function(res){var d=res.data||{};if(!d.visitId)throw new Error('沒有取得本桌資料');sharedMemberLabel=d.memberLabel||member;activeVisitId=d.visitId;tableShareCode=String(document.getElementById('sharedTableCode').value||'').trim();tableShareVisitId=d.visitId;try{localStorage.setItem('lephemereTableCode:'+d.visitId,tableShareCode)}catch(_){}activeVisitSessionId=d.visitId;localStorage.setItem('lephemereActiveVisitId',d.visitId);localStorage.setItem('lephemereSharedMember:'+d.visitId,sharedMemberLabel);sessionStorage.setItem('lephemereActiveVisitSessionId',d.visitId);visitRecoveryPending=false;sharedJoinChallenge='';watchActiveVisit(d.visitId);status.textContent='已加入本桌。';}).catch(function(){sharedJoinChallenge='';document.getElementById('sharedMemberForm').style.display='none';document.getElementById('joinSharedTable').style.display='';status.textContent='已超過確認時間，請重新輸入本桌密碼。';}).finally(function(){btn.disabled=false;});
   });
   setInterval(function(){ if(activeVisit) updateVisitStatus(); },30000);
 
@@ -1186,7 +1186,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     document.getElementById('browseToQueue').disabled=closed;
     var queueBtn=document.getElementById('joinVisitQueue');
     if(closed){queueBtn.disabled=true;queueBtn.textContent='本場接待已結束';}
-    else if(queueBtn.textContent!=='正在領號…'){queueBtn.disabled=false;queueBtn.textContent='領取候位號碼';}
+    else if(queueBtn.textContent!=='正在領號…'){queueBtn.disabled=false;queueBtn.textContent='領取號碼牌';}
     var btn = document.getElementById('submitOrder');
     var canOrder = !!activeVisit && !visitRecoveryPending && (activeVisit.status==='assigned' || activeVisit.status==='serving');
     btn.disabled = closed || !canOrder;
@@ -1254,7 +1254,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
       return menuRef.once('value').then(function(snap){
         applyMenuSnapshot(snap);
       }).catch(function(){
-        setMenuSyncStatus('菜單載入失敗，請按「立即更新菜單」', true);
+        setMenuSyncStatus('菜單沒載入成功，請按「更新菜單」。', true);
       });
     }).then(function(){
       menuSyncBusy = false;
@@ -1342,7 +1342,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var nav = document.getElementById('categoryNav');
     var groups = groupedMenu();
     if(categoryOrder.length === 0){
-      el.innerHTML = '<span class="empty">菜單尚未開放，請稍候或詢問女僕。</span>';
+      el.innerHTML = '<span class="empty">菜單還沒開放，請稍等一下或詢問女僕。</span>';
       if(nav) nav.innerHTML='';
       return;
     }
@@ -1392,7 +1392,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
         html += '<div class="item-row '+(soldOut?'unavailable':'')+'">'
           + imageHtml
           + '<div class="item-name">'+escapeHtml(item.name)
-          + (item.note && !isPolaroidLimitNote(item.note) ? '<span class="item-note">'+escapeHtml(item.note)+'</span>' : '')
+          + (item.note && !isPolaroidLimitNote(item.note) ? '<span class="item-note">'+escapeHtml(({"[\"隱藏魔法\",\"想讓女僕施展變好吃的魔法嗎~?\"]":"主人，要不要讓女僕替餐點施個魔法，讓它更好吃呢？","[\"QQㄋㄟㄋㄟ好喝到咩噗茶\",\"只有正常糖正常冰\"]":"這杯只提供正常糖、正常冰。","[\"隨便\",\"共五道料理 由女僕決定主人今晚吃甚麼\"]":"今晚吃什麼？交給女僕決定吧！一共會有五道料理。"}[JSON.stringify([item.name,item.note])]||item.note))+'</span>' : '')
           + availability
           + (item.addonLabel && !(window.LephemereMagicReminder && window.LephemereMagicReminder.isLegacyAddon(item)) ? '<div class="addon-row"><input type="checkbox" id="addon-'+item.id+'" '+((cart[item.id]&&cart[item.id].addon)||pendingAddons[item.id]?'checked':'')+' '+(orderingDisabled?'disabled':'')+'><label for="addon-'+item.id+'">'+escapeHtml(item.addonLabel)+' ＋'+fmtGil(item.addonPrice)+'</label></div>' : '')
           + '</div>'
@@ -1491,7 +1491,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var el = document.getElementById('cartList');
     var ids = Object.keys(cart);
     if(ids.length === 0){
-      el.innerHTML = '<span class="empty-cart">尚未選擇餐點</span>';
+      el.innerHTML = '<span class="empty-cart">還沒選餐點。點一下「＋」就能加入。</span>';
       return;
     }
     var html = '';
@@ -1558,18 +1558,18 @@ input:focus{outline:none;border-color:var(--gold-dim);}
   function orderFailureText(error){
     var details = error && error.details || {};
     var reason = details.reason || '';
-    if(reason==='BUSINESS_CLOSED') return '本場點餐已結束，請直接詢問女僕。';
-    if(reason==='SESSION_CHANGED') return '今晚的菜單已更新，請重新整理頁面後再送單。';
-    if(reason==='VISIT_NOT_FOUND') return '找不到您今晚的候位，請重新領號或詢問女僕。';
-    if(reason==='VISIT_NOT_ASSIGNED') return '女僕尚未與您會合，目前不能送出餐點。';
+    if(reason==='BUSINESS_CLOSED') return '今晚的點餐已結束，請直接詢問女僕。';
+    if(reason==='SESSION_CHANGED') return '菜單剛剛更新了，請重新整理頁面再送單。';
+    if(reason==='VISIT_NOT_FOUND') return '查不到您今晚的候位，請重新領號或找女僕確認。';
+    if(reason==='VISIT_NOT_ASSIGNED') return '和女僕會合後，就能送出餐點。';
     if(reason==='ITEM_UNAVAILABLE') return (details.itemName||'部分餐點')+'目前暫停供應，請重新確認菜單。';
     if(reason==='OUT_OF_STOCK') return (details.itemName||'限量餐點')+'剩餘 '+Number(details.remaining||0)+' 份，請調整數量後重試。';
     if(reason==='MINIMUM_NOT_MET') return '餐點金額尚未達低消，目前合計 '+fmtGil(Number(details.total||0))+'。';
-    if(reason==='TRANSACTION_RETRY') return '同時有其他客人送單，庫存正在更新；請按「重試送單」。';
-    if(reason==='AUTH_NOT_READY') return '正在確認您的入店身分，請稍候幾秒再試。';
+    if(reason==='TRANSACTION_RETRY') return '還有其他客人同時送單，正在更新剩餘份數。請按「重試送單」。';
+    if(reason==='AUTH_NOT_READY') return '正在確認您的入店身分，請等幾秒再試。';
     var code = String(error && error.code || '');
-    if(/unavailable|deadline-exceeded|internal/.test(code)) return '目前連線不穩定，請稍後按「重試送單」。';
-    return '暫時無法送出餐點，請按「重試送單」或詢問女僕。';
+    if(/unavailable|deadline-exceeded|internal/.test(code)) return '連線不太穩，請稍後按「重試送單」。';
+    return '餐點暫時送不出去，請按「重試送單」或找女僕幫忙。';
   }
 
   document.getElementById('submitOrder').addEventListener('click', function(){
@@ -1580,42 +1580,42 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     var ids = Object.keys(cart);
 
     if(operationStatus.isOpen===false){
-      errEl.textContent = '目前已結束線上點餐，請直接詢問女僕';
+      errEl.textContent = '線上點餐已結束，請直接詢問女僕。';
       errEl.style.display = 'block';
       return;
     }
 
     if(!activeVisit || (activeVisit.status!=='assigned' && activeVisit.status!=='serving')){
-      errEl.textContent = '請先領取候位號碼，並與女僕會合後再點餐';
+      errEl.textContent = '請先領號，和女僕會合後就能點餐。';
       errEl.style.display = 'block';
       return;
     }
 
     if(!name){
-      errEl.textContent = '請填寫角色名／稱呼';
+      errEl.textContent = '請填上角色名稱或稱呼。';
       errEl.style.display = 'block';
       return;
     }
     if(ids.length === 0){
-      errEl.textContent = '請至少選擇一項餐點';
+      errEl.textContent = '請先選一道餐點。';
       errEl.style.display = 'block';
       return;
     }
     var total = cartTotal();
     if(total < 30000){
-      errEl.textContent = '每位入座客人的餐點低消為 30,000 Gil，請再選擇其他餐點。';
+      errEl.textContent = '每位入座的客人低消為 30,000 Gil，請再選些餐點。';
       errEl.style.display = 'block';
       return;
     }
     var check=checkDiners(ids);
     if(check){errEl.textContent=check;errEl.style.display='block';return;}
-    errEl.textContent = '正在確認價格與供應數量…';
+    errEl.textContent = '正在確認價格和剩餘份數…';
     errEl.style.color = 'var(--gold)';
     errEl.style.display = 'block';
 
     var submitBtn = document.getElementById('submitOrder');
     submitBtn.disabled = true;
-    submitBtn.textContent = '正在為您送出餐點…';
+    submitBtn.textContent = '正在送出餐點…';
 
     var items = ids.map(function(id){
       var line = cart[id];
@@ -1629,7 +1629,7 @@ input:focus{outline:none;border-color:var(--gold-dim);}
     if(isSharedVisitor&&!sharedMemberLabel)sharedMemberLabel=localStorage.getItem('lephemereSharedMember:'+activeVisitId)||'';
     orderCallable({requestId:pending.requestId,visitId:activeVisitId,name:name,note:note,diners:currentDiners(),items:items,memberLabel:sharedMemberLabel}).then(function(result){
       var data = result && result.data || {};
-      errEl.textContent = '女僕已收到您的餐點。';
+      errEl.textContent = '女僕收到您的點單囉！';
       document.getElementById('successNumber').textContent = '#'+(data.orderNumber||'—');
       document.getElementById('orderFlow').style.display = 'none';
       setGuestTab(true, false);
@@ -1680,8 +1680,8 @@ input:focus{outline:none;border-color:var(--gold-dim);}
 })();
 </script>
 <script src="photo/assets/schedule.js?v=43"></script>
-<script src="assets/guest-photo-native-v208.js"></script>
-<script src="raffle-ui-v209.js"></script></body>
+<script src="assets/guest-photo-native-v208.js?v=229"></script>
+<script src="raffle-ui-v209.js?v=229"></script></body>
 </html>
 
 

@@ -57,12 +57,12 @@ if(!host){
    const christmas=/聖誕|noël|christmas/i.test(title||'');
    const displayNumbers=(p.numbers||[]).map(n=>'<span style="display:inline-block">No. '+esc(String(n).padStart(3,'0'))+'</span>').join('、');
    pop.innerHTML=christmas
-    ? '<b>'+esc(title)+'</b><p>主人，您的聖誕抽獎券已經送達囉！♡</p><strong>'+displayNumbers+'</strong><p>請好好保管這份專屬於您的幸運，期待今晚的聖誕驚喜降臨在您身上。</p><p>您也可以隨時至「本次消費」查看抽獎券號碼。</p><button type="button">收下這份幸運 ♡</button>'
-    : '<b>'+esc(title)+'</b><p>主人，您的抽獎券已經送達囉！</p><strong>'+numbers+'</strong><p>隨時可以到「本次消費」查看券號。</p><button type="button">我知道了</button>';
+    ? '<b>'+esc(title)+'</b><p>主人，您的聖誕抽獎券來囉！♡</p><strong>'+displayNumbers+'</strong><p>收好您的券號，祝您今晚中獎！</p><p>想再看券號，隨時可以打開「本次消費」。</p><button type="button">收下這份幸運 ♡</button>'
+    : '<b>'+esc(title)+'</b><p>主人，您的抽獎券來囉！</p><strong>'+numbers+'</strong><p>想看券號，請打開「本次消費」。</p><button type="button">我知道了</button>';
    pop.querySelector('button').onclick=()=>pop.close();
    if(!pop.open)pop.showModal();seen.add(token);
    try{localStorage.setItem('rt209:'+token,'1')}catch{}
-  }catch{if(order===serial&&!card.hidden)card.textContent='券號暫時無法更新，請稍後重新整理。'}
+  }catch{if(order===serial&&!card.hidden)card.textContent='暫時無法更新券號，請稍後重新整理。'}
  }
  document.addEventListener('cafe:visit209',e=>{
   const {id,stamp}=e.detail;
