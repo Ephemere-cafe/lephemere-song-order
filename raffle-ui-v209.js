@@ -92,9 +92,10 @@ panel.innerHTML=`<summary>抽獎券管理　<small id="rt-flag">查看活動與�
 <p>只計入開啟期間建立並在同段期間結清的訂單。首次結帳後鎖定計算規則。加贈從累計總額計算。</p></details>
 <div class="rt-row"><input id="rt-filter" type="search" placeholder="券號（如 No. 001）、桌號或角色名稱"><button id="rt-csv">匯出名單</button></div>
 <div id="rt-review"></div><div class="rt-list" id="rt-list"></div>
+<div class="rt-row"><button class="primary" id="rt-all247">一鍵補發本場全部人</button><small>先預覽再確認。含本場首次開啟發券前的餐飲，依個人消費與上限補足。</small></div><div id="rt-report247" role="status" style="white-space:pre-line;max-height:220px;overflow:auto"></div>
 <details><summary>補發與核對</summary><div class="rt-row"><select id="rt-person" aria-label="選擇客人"></select><button id="rt-manual">補發一張</button></div>
 <p>補發也受每人上限限制。共享或未指定的餐點請核對後手動補發。</p>
-<div class="rt-row"><input id="rt-id" placeholder="本桌識別碼"><button id="rt-sync">重新核對已收款訂單</button></div><div id="rt-audit" class="rt-list"></div></details>
+<div class="rt-row"><input id="rt-id" placeholder="本桌識別碼"><button id="rt-sync">重新核對已收款訂單</button><button id="rt-one247">追補此桌餐飲</button></div><div id="rt-audit" class="rt-list"></div></details>
 <div class="rt-row"><button id="rt-reset">封存並建立新活動</button><small>請先停止發券。新活動從 #001 開始，沿用原設定。</small></div>
 </fieldset>`;
 panel.querySelectorAll('button').forEach(b=>b.type='button');
@@ -119,7 +120,7 @@ function draw(){
  for(const k of fields){const el=$(k);el[el.type==='checkbox'?'checked':'value']=r[k];el.disabled=!!(t.length||vals(data.orders).length)&&!['title','enabled','repeat'].includes(k)}
  $('person').innerHTML=Object.entries(data.people||{}).map(([key,p])=>'<option value="'+key+'">'+esc(p.table+' · '+p.label+' · '+gil(p.gil)+' Gil')+'</option>').join('');
  $('review').textContent=vals(data.orders).filter(x=>x.review).map(x=>'待核對 '+x.table+' 訂單 '+x.number+' · '+x.review).join(' ／ ');
- $('audit').innerText=vals(data.audit).sort((a,b)=>b.at-a.at).slice(0,40).map(a=>new Date(a.at).toLocaleString('zh-TW')+' '+({save:'設定',manual:'補發',win:'中獎',void:'作廢',claim:'領獎',undo:'撤回'}[a.op]||'')+' '+(a.n?no(a.n):'')+' '+a.reason).join('\n');
+ $('audit').innerText=vals(data.audit).sort((a,b)=>b.at-a.at).slice(0,40).map(a=>new Date(a.at).toLocaleString('zh-TW')+' '+({save:'設定',batch247:'本場追補',manual:'補發',win:'中獎',void:'作廢',claim:'領獎',undo:'撤回'}[a.op]||'')+' '+(a.n?no(a.n):'')+' '+a.reason).join('\n');
  trial();list();
 }
 async function run(op='list',props={}){
@@ -135,6 +136,24 @@ async function run(op='list',props={}){
 panel.ontoggle=()=>{if(panel.open)run()};
 $('refresh').onclick=()=>run();$('filter').oninput=list;
 $('save').onclick=()=>run('save',{rules:readRules()});
+async function recover247(id){
+ if(loading)return;
+ loading=true;$('body').disabled=true;
+ const out=$('report247');out.textContent='正在核對本場已收款餐飲…';
+ try{
+  const r=await api({op:'preview247',id});
+  const extra=(r.review.length?'\n待核對分餐 '+r.review.join('、'):'')+(r.pending.length?'\n尚未結清，已略過 '+r.pending.join('、'):'');
+  out.textContent='預覽 · '+r.note+extra+'\n'+r.added.map(x=>x[0]+' '+x[1]).join('、');
+  if(!r.count){$('msg').textContent='沒有可追補的新訂單。';return}
+  if(!confirm('確認追補'+(id?'指定桌':'本場所有已結清桌次')+'？\n'+r.note+extra+'\n'+r.added.slice(0,8).map(x=>x[0]+' '+x[1]).join('、')+(r.added.length>8?' 等':'' )+'\n按取消可先查看完整預覽。'))return;
+  out.textContent='正在追補…';
+  data=await api({op:'batch247',id,token:r.token});
+  draw();out.textContent=data.notice247+extra;$('msg').textContent=data.notice247;staffStatus();
+ }catch(e){out.textContent=e.message||'請重新整理並核對券號。'}
+ finally{loading=false;$('body').disabled=false}
+}
+$('all247').onclick=()=>recover247('');
+$('one247').onclick=()=>{const id=$('id').value.trim();if(!id)return alert('請填本桌識別碼。');recover247(id)};
 $('sync').onclick=()=>run('sync',{id:$('id').value.trim()});
 $('reset').onclick=()=>{if(data.rules.enabled)return alert('請先關閉發券並儲存。');const c=prompt('將封存全部券號與紀錄。請輸入活動全名確認。');if(c)run('reset',{confirm:c})};
 $('manual').onclick=()=>{const reason=prompt('補發給 '+$('person').selectedOptions[0]?.textContent+'，請填寫原因');if(reason)run('manual',{key:$('person').value,reason})};

@@ -252,3 +252,6 @@ body.menu-night #wrap #photoNativeRoot :is(#np-confirmOrderOverlay,#np-exampleOv
 body.menu-night #wrap :is(.visit-total-alert,#np-cartStatus,.error,[role=alert]){color:#ffd09f!important}
 @media(prefers-reduced-motion:reduce){body.menu-night #wrap .visit-choice{transition:none}}
 @media(max-width:940px){body.menu229:not(.menu-night) #wrap .header .guest-tabs{display:flex;width:100%;flex-wrap:wrap;gap:5px;justify-content:space-between}body.menu229:not(.menu-night) #wrap .header .guest-tab{font-size:clamp(12px,3.45vw,15px);padding:6px 0;letter-spacing:0}}
+
+/* v247: keep the night menu and cart on the page surface */
+body.menu-night #wrap #orderFlow :is(#cartPanel,#orderDataPanel,#orderSubmitPanel).panel{background:transparent!important}
